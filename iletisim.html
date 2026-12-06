@@ -82,7 +82,7 @@
                     <div class="col-lg-7">
                         <div class="bg-white p-4 p-md-5 rounded-3 border shadow-sm">
                             <h2 class="h4 fw-bold mb-2">Şikâyet ve Öneri Formu</h2>
-                            <p class="small text-muted mb-4">Görüş, talep, şikâyet ve önerilerinizi iletebilirsiniz. Gönderilen mesajlar doğrudan yönetim paneline kaydedilir.</p>
+                            <p class="small text-muted mb-4">Görüş, talep, şikâyet ve önerilerinizi yazabilirsiniz. Mesaj yönetim paneline kaydedilir. Ardından e-posta programınızda bir taslak açılır. Taslağı gönderdiğinizde ileti, yazdığınız adresle birlikte müşteri ilişkilerine ulaşır. Sunucu üzerinden posta gönderilmez.</p>
 
                             <form id="contactMessageForm">
                                 <div class="row g-3">
@@ -126,7 +126,7 @@
 
                             <div id="contactSuccessAlert" class="alert alert-success mt-4 d-none mb-0">
                                 <i class="bi bi-check-circle-fill me-2"></i>
-                                <strong>Mesajınız başarıyla iletildi!</strong> Yönetim ekibimiz en kısa sürede inceleyecektir.
+                                <strong>Mesajınız kaydedildi.</strong> E-posta taslağı hazırlandı. Gönderimi kendi e-posta programınızdan tamamlamanız gerekir.
                             </div>
                         </div>
                     </div>
@@ -186,6 +186,12 @@
                     return;
                 }
 
+                const recipient = String(settings.email || "").trim();
+                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(recipient)) {
+                    SolunaUI.showToast("Müşteri ilişkileri e-posta adresi tanımlı değil.", "error");
+                    return;
+                }
+
                 const list = SolunaDB.getMessages();
                 list.unshift({
                     id: SolunaDB.generateId("msg"),
@@ -201,9 +207,32 @@
                 });
                 SolunaDB.saveMessages(list);
 
+                const mailSubject = "Soluna " + type + ": " + subject;
+                const mailBody = [
+                    "Soluna iletişim formundan hazırlanan taslak",
+                    "",
+                    "Ad soyad: " + name,
+                    "Gönderen e-posta: " + email,
+                    "Telefon: " + (phone || "-"),
+                    "Mesaj türü: " + type,
+                    "Başlık: " + subject,
+                    "",
+                    message
+                ].join("\n");
+                const mailtoUrl = "mailto:" + recipient
+                    + "?subject=" + encodeURIComponent(mailSubject)
+                    + "&body=" + encodeURIComponent(mailBody);
+
+                const draft = document.createElement("a");
+                draft.href = mailtoUrl;
+                draft.rel = "nofollow";
+                document.body.appendChild(draft);
+                draft.click();
+                draft.remove();
+
                 form.reset();
                 document.getElementById("contactSuccessAlert").classList.remove("d-none");
-                SolunaUI.showToast("Mesajınız başarıyla kaydedildi.");
+                SolunaUI.showToast("Mesaj kaydedildi. E-posta taslağı açıldı.");
             });
         });
     </script>
