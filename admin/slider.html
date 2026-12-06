@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider Yönetimi | Soluna Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+            <div class="admin-panel-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="h6 fw-bold mb-0">Ana Sayfa Slider İçerikleri</h2>
+                        <small class="text-muted">Slider sıralaması, başlık, görsel, buton ve hedef ürün/hizmet bağlantısını düzenleyin.</small>
+                    </div>
+                    <button type="button" class="btn btn-soluna btn-sm" id="openNewSlideBtn">
+                        <i class="bi bi-plus-lg"></i> Yeni Slider Ekle
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Sıra</th>
+                                <th>Görsel</th>
+                                <th>Başlık & Açıklama</th>
+                                <th>Hedef Bağlantı</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sliderTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="adminFooterMount"></div>
+    </div>
+
+    <!-- Slider Modal -->
+    <div class="modal fade" id="sliderModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title h6 fw-bold mb-0" id="sliderModalTitle">Slider Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <form id="sliderForm">
+                    <input type="hidden" id="slideId">
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="slideBadge" class="form-label small fw-bold">Üst Etiket *</label>
+                                <input type="text" id="slideBadge" class="form-control form-control-sm" placeholder="Örn: Klinik Sağlık Paketi" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label for="slideTitle" class="form-label small fw-bold">Slider Başlığı *</label>
+                                <input type="text" id="slideTitle" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="slideDesc" class="form-label small fw-bold">Açıklama *</label>
+                                <textarea id="slideDesc" rows="2" class="form-control form-control-sm" required></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="slidePriceText" class="form-label small fw-bold">Fiyat / Ücret Bilgisi</label>
+                                <input type="text" id="slidePriceText" class="form-control form-control-sm" placeholder="Örn: ₺650 / Seans">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="slideBtnText" class="form-label small fw-bold">Buton Metni *</label>
+                                <input type="text" id="slideBtnText" class="form-control form-control-sm" value="Detayları İncele" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="slideOrder" class="form-label small fw-bold">Sıra No *</label>
+                                <input type="number" id="slideOrder" class="form-control form-control-sm" min="1" value="1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="slideTargetPreset" class="form-label small fw-bold">Hızlı Hedef Seçimi</label>
+                                <select id="slideTargetPreset" class="form-select form-select-sm"></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="slideTargetUrl" class="form-label small fw-bold">Hedef Bağlantı URL *</label>
+                                <input type="text" id="slideTargetUrl" class="form-control form-control-sm" placeholder="hizmet-detay.html?id=..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="slideImage" class="form-label small fw-bold">Slider Görsel URL</label>
+                                <input type="url" id="slideImage" class="form-control form-control-sm" placeholder="https://...">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="slideImageFile" class="form-label small fw-bold">veya Görsel Dosyası Yükle</label>
+                                <input type="file" id="slideImageFile" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp,image/*">
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="slideActive" checked>
+                                    <label class="form-check-label small" for="slideActive">Ana Sayfada Göster</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn btn-sm btn-soluna">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!SolunaAdminUI.initAdminShell("Slider Yönetimi")) return;
+            const esc = SolunaDB.escapeHtml;
+            const tbody = document.getElementById("sliderTbody");
+            const modalEl = document.getElementById("sliderModal");
+
+            function loadTargets() {
+                const units = SolunaDB.getUnits().map(u => ({ label: `Hizmet: ${u.name}`, url: `hizmet-detay.html?id=${u.id}` }));
+                const prods = SolunaDB.getProducts().map(p => ({ label: `Ürün: ${p.name}`, url: `urun-detay.html?id=${p.id}` }));
+                const sel = document.getElementById("slideTargetPreset");
+                sel.innerHTML = `<option value="">-- Ürün veya Hizmet Seçin --</option>` +
+                    [...units, ...prods].map(t => `<option value="${esc(t.url)}">${esc(t.label)}</option>`).join("");
+                sel.addEventListener("change", function () {
+                    if (this.value) document.getElementById("slideTargetUrl").value = this.value;
+                });
+            }
+
+            function render() {
+                const list = SolunaDB.getSliders();
+                tbody.innerHTML = list.map((s, idx) => `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-1">
+                                <span class="badge bg-light text-dark border">${s.order || idx + 1}</span>
+                                <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" onclick="moveSlide('${esc(s.id)}', -1)" ${idx === 0 ? "disabled" : ""}><i class="bi bi-arrow-up"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-1" onclick="moveSlide('${esc(s.id)}', 1)" ${idx === list.length - 1 ? "disabled" : ""}><i class="bi bi-arrow-down"></i></button>
+                            </div>
+                        </td>
+                        <td><img src="${esc(s.image)}" alt="${esc(s.title)}" class="admin-thumb"></td>
+                        <td>
+                            <span class="badge bg-success-subtle text-success mb-1">${esc(s.badge)}</span>
+                            <div class="fw-bold">${esc(s.title)}</div>
+                            <div class="text-muted" style="font-size: 11.5px;">${esc(s.description)}</div>
+                        </td>
+                        <td><code>${esc(s.targetUrl)}</code></td>
+                        <td><span class="badge ${s.active !== false ? "bg-success" : "bg-secondary"}">${s.active !== false ? "Aktif" : "Pasif"}</span></td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <button type="button" class="btn btn-sm btn-outline-primary" onclick="editSlide('${esc(s.id)}')"><i class="bi bi-pencil"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteSlide('${esc(s.id)}')"><i class="bi bi-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            document.getElementById("openNewSlideBtn").addEventListener("click", () => {
+                document.getElementById("sliderModalTitle").textContent = "Yeni Slider Ekle";
+                document.getElementById("sliderForm").reset();
+                document.getElementById("slideId").value = "";
+                document.getElementById("slideOrder").value = SolunaDB.getSliders().length + 1;
+                document.getElementById("slideActive").checked = true;
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            });
+
+            window.editSlide = function (id) {
+                const s = SolunaDB.getSliders().find(i => i.id === id);
+                if (!s) return;
+                document.getElementById("sliderModalTitle").textContent = "Slider Düzenle";
+                document.getElementById("slideId").value = s.id;
+                document.getElementById("slideBadge").value = s.badge;
+                document.getElementById("slideTitle").value = s.title;
+                document.getElementById("slideDesc").value = s.description;
+                document.getElementById("slidePriceText").value = s.priceText || "";
+                document.getElementById("slideBtnText").value = s.buttonText || "Detayları İncele";
+                document.getElementById("slideOrder").value = s.order || 1;
+                document.getElementById("slideTargetUrl").value = s.targetUrl;
+                document.getElementById("slideImage").value = s.image;
+                document.getElementById("slideActive").checked = s.active !== false;
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            };
+
+            window.moveSlide = function (id, dir) {
+                const list = SolunaDB.getSliders();
+                const idx = list.findIndex(i => i.id === id);
+                const targetIdx = idx + dir;
+                if (idx < 0 || targetIdx < 0 || targetIdx >= list.length) return;
+                const tmp = list[idx];
+                list[idx] = list[targetIdx];
+                list[targetIdx] = tmp;
+                list.forEach((item, i) => item.order = i + 1);
+                SolunaDB.saveSliders(list);
+                render();
+            };
+
+            window.deleteSlide = function (id) {
+                SolunaAdminUI.confirmDelete("Bu slider öğesini silmek istiyor musunuz?", () => {
+                    const list = SolunaDB.getSliders().filter(i => i.id !== id);
+                    list.forEach((item, i) => item.order = i + 1);
+                    SolunaDB.saveSliders(list);
+                    render();
+                    SolunaAdminUI.showToast("Slider silindi.");
+                });
+            };
+
+            document.getElementById("sliderForm").addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const id = document.getElementById("slideId").value;
+                const existing = id ? SolunaDB.getSliders().find(i => i.id === id) : null;
+                const imgFile = document.getElementById("slideImageFile").files[0];
+                let imageFileId = existing ? existing.imageFileId : null;
+                if (imgFile) {
+                    if (!imgFile.type.startsWith("image/")) {
+                        SolunaAdminUI.showToast("Geçerli bir görsel dosyası seçiniz.", "error");
+                        return;
+                    }
+                    const saved = await SolunaFiles.saveFile(imgFile);
+                    imageFileId = saved.id;
+                }
+                const imageUrl = document.getElementById("slideImage").value.trim() || (existing ? existing.image : "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=1000");
+
+                const payload = {
+                    id: id || SolunaDB.generateId("slide"),
+                    badge: document.getElementById("slideBadge").value.trim(),
+                    title: document.getElementById("slideTitle").value.trim(),
+                    description: document.getElementById("slideDesc").value.trim(),
+                    priceText: document.getElementById("slidePriceText").value.trim(),
+                    buttonText: document.getElementById("slideBtnText").value.trim(),
+                    order: Number(document.getElementById("slideOrder").value) || 1,
+                    targetUrl: document.getElementById("slideTargetUrl").value.trim(),
+                    image: imageUrl,
+                    imageFileId: imageFileId,
+                    active: document.getElementById("slideActive").checked
+                };
+
+                const list = SolunaDB.getSliders();
+                if (id) {
+                    const idx = list.findIndex(i => i.id === id);
+                    if (idx !== -1) list[idx] = payload;
+                } else {
+                    list.push(payload);
+                }
+
+                SolunaDB.saveSliders(list);
+                bootstrap.Modal.getInstance(modalEl).hide();
+                render();
+                SolunaAdminUI.showToast("Slider kaydedildi.");
+            });
+
+            loadTargets();
+            render();
+        });
+    </script>
+</body>
+</html>

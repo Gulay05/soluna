@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürünlerimiz | Soluna Petshop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+        <section class="page-title-band">
+            <div class="container">
+                <nav aria-label="breadcrumb" class="soluna-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Ürünlerimiz</li>
+                    </ol>
+                </nav>
+                <span class="section-pretitle">Soluna Petshop</span>
+                <h1>Hekim Onaylı Petshop Ürünleri</h1>
+                <p>Evcil dostlarınızın sağlığı ve mutluluğu için özenle seçilmiş mamalar, oyuncaklar, bakım ürünleri ve aksesuarlar.</p>
+            </div>
+        </section>
+
+        <section class="pb-5">
+            <div class="container">
+                <!-- Arama, Sıralama ve Stok Filtresi -->
+                <div class="bg-white p-3 p-md-4 rounded-3 border shadow-sm mb-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label for="productSearchInput" class="form-label small fw-bold">Ürün Ara</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                                <input type="text" id="productSearchInput" class="form-control" placeholder="Ürün adı veya özellik ara...">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="productSortSelect" class="form-label small fw-bold">Fiyat Sıralama</label>
+                            <select id="productSortSelect" class="form-select">
+                                <option value="default">Önerilen Sıralama</option>
+                                <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                                <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                                <option value="discount">İndirimli Ürünler Önce</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="productStockSelect" class="form-label small fw-bold">Stok Durumu</label>
+                            <select id="productStockSelect" class="form-select">
+                                <option value="all">Tümü</option>
+                                <option value="in-stock">Stokta Var</option>
+                                <option value="low-stock">Kritik Stok (Son Ürünler)</option>
+                                <option value="out-of-stock">Tükenenler</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Kategori Butonları -->
+                    <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top" id="categoryFilterBar"></div>
+                </div>
+
+                <!-- Sonuç Bilgisi -->
+                <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">
+                    <span id="productResultCount">0 ürün listeleniyor</span>
+                </div>
+
+                <!-- Ürün Grid -->
+                <div class="row g-4" id="productsCatalogGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const esc = SolunaDB.escapeHtml;
+            const urlParams = new URLSearchParams(window.location.search);
+            let activeCategory = urlParams.get("cat") || "all";
+
+            const searchInput = document.getElementById("productSearchInput");
+            const sortSelect = document.getElementById("productSortSelect");
+            const stockSelect = document.getElementById("productStockSelect");
+            const filterBar = document.getElementById("categoryFilterBar");
+            const grid = document.getElementById("productsCatalogGrid");
+            const countLabel = document.getElementById("productResultCount");
+
+            function renderCategoryButtons() {
+                const cats = SolunaDB.getCategories().filter(c => c.active !== false);
+                const buttons = [{ id: "all", name: "Tüm Ürünler" }, ...cats];
+                filterBar.innerHTML = buttons.map(cat => `
+                    <button type="button" class="filter-btn ${activeCategory === cat.id ? "active" : ""}" data-cat="${esc(cat.id)}">
+                        ${esc(cat.name)}
+                    </button>
+                `).join("");
+
+                filterBar.querySelectorAll("button").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        activeCategory = this.dataset.cat;
+                        renderCategoryButtons();
+                        renderProducts();
+                    });
+                });
+            }
+
+            function getEffectivePrice(p) {
+                return (p.discountPrice && p.discountPrice < p.price) ? Number(p.discountPrice) : Number(p.price);
+            }
+
+            function renderProducts() {
+                const categories = SolunaDB.getCategories();
+                const q = (searchInput.value || "").trim().toLowerCase();
+                const sortBy = sortSelect.value;
+                const stockFilter = stockSelect.value;
+
+                let list = SolunaDB.getProducts().filter(p => p.active !== false);
+
+                if (activeCategory !== "all") {
+                    list = list.filter(p => p.category === activeCategory || (Array.isArray(p.tags) && p.tags.includes(activeCategory)));
+                }
+
+                if (q) {
+                    list = list.filter(p =>
+                        p.name.toLowerCase().includes(q) ||
+                        (p.description || "").toLowerCase().includes(q)
+                    );
+                }
+
+                if (stockFilter === "in-stock") list = list.filter(p => p.stock > 0);
+                else if (stockFilter === "low-stock") list = list.filter(p => p.stock > 0 && p.stock <= 5);
+                else if (stockFilter === "out-of-stock") list = list.filter(p => p.stock <= 0);
+
+                if (sortBy === "price-asc") list.sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+                else if (sortBy === "price-desc") list.sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+                else if (sortBy === "discount") {
+                    list.sort((a, b) => ((b.discountPrice && b.discountPrice < b.price) ? 1 : 0) - ((a.discountPrice && a.discountPrice < a.price) ? 1 : 0));
+                }
+
+                countLabel.textContent = `${list.length} ürün listeleniyor`;
+
+                if (list.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state-box">
+                                <i class="bi bi-search"></i>
+                                <h4 class="h5 fw-bold">Aradığınız Kriterlere Uygun Ürün Bulunamadı</h4>
+                                <p class="text-muted small mb-3">Filtreleri temizleyerek tüm ürünlerimizi görüntüleyebilirsiniz.</p>
+                                <button type="button" class="btn btn-soluna btn-sm" id="resetProductFiltersBtn">Filtreleri Sıfırla</button>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById("resetProductFiltersBtn").addEventListener("click", () => {
+                        activeCategory = "all";
+                        searchInput.value = "";
+                        sortSelect.value = "default";
+                        stockSelect.value = "all";
+                        renderCategoryButtons();
+                        renderProducts();
+                    });
+                    return;
+                }
+
+                grid.innerHTML = list.map(p => {
+                    const catObj = categories.find(c => c.id === p.category);
+                    const catName = catObj ? catObj.name : p.category;
+                    const hasDiscount = p.discountPrice && p.discountPrice < p.price;
+                    const isFav = SolunaCart.isFavorite(p.id);
+
+                    const stockBadge = p.stock <= 0
+                        ? `<span class="badge bg-danger-subtle text-danger">Stokta Yok</span>`
+                        : p.stock <= 5
+                            ? `<span class="badge bg-warning-subtle text-dark">Son ${p.stock} Adet</span>`
+                            : `<span class="badge bg-success-subtle text-success">Stokta (${p.stock})</span>`;
+
+                    return `
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="product-card">
+                                <div class="card-img-wrapper">
+                                    <a href="urun-detay.html?id=${encodeURIComponent(p.id)}">
+                                        <img src="${esc(SolunaDB.resolveAsset(p.image))}" alt="${esc(p.name)}" class="product-photo">
+                                    </a>
+                                    ${hasDiscount ? `<span class="card-badge bg-danger text-white">İndirimli</span>` : (p.badge ? `<span class="card-badge bg-success text-white">${esc(p.badge)}</span>` : "")}
+                                    <button type="button" class="fav-toggle-btn ${isFav ? "active" : ""}" onclick="toggleCatalogFav('${esc(p.id)}', this)" aria-label="Favorilere ekle">
+                                        <i class="bi ${isFav ? "bi-heart-fill" : "bi-heart"}"></i>
+                                    </button>
+                                </div>
+                                <div class="p-4 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-muted text-uppercase fw-bold" style="font-size: 11px;">${esc(catName)}</small>
+                                        ${stockBadge}
+                                    </div>
+                                    <h3 class="h5 fw-bold mt-1 mb-2">
+                                        <a href="urun-detay.html?id=${encodeURIComponent(p.id)}" class="text-dark">${esc(p.name)}</a>
+                                    </h3>
+                                    <p class="text-muted small mb-3 flex-grow-1">${esc(p.description)}</p>
+                                    <div class="pt-3 border-top d-flex align-items-center justify-content-between gap-2">
+                                        <div>
+                                            ${hasDiscount
+                                                ? `<span class="price-old">${SolunaDB.formatPrice(p.price)}</span><span class="price-tag">${SolunaDB.formatPrice(p.discountPrice)}</span>`
+                                                : `<span class="price-tag">${SolunaDB.formatPrice(p.price)}</span>`}
+                                            <div class="small text-muted" style="font-size: 11.5px;">${esc(p.unit || "")}</div>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <a href="urun-detay.html?id=${encodeURIComponent(p.id)}" class="btn btn-sm btn-soluna-outline">Detay</a>
+                                            <button type="button" class="btn btn-sm btn-soluna" onclick="SolunaCart.addToCart('${esc(p.id)}', 1)" ${p.stock <= 0 ? "disabled" : ""}>
+                                                <i class="bi bi-cart-plus"></i> Sepete Ekle
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            searchInput.addEventListener("input", renderProducts);
+            sortSelect.addEventListener("change", renderProducts);
+            stockSelect.addEventListener("change", renderProducts);
+
+            renderCategoryButtons();
+            renderProducts();
+        });
+
+        function toggleCatalogFav(productId, btn) {
+            const added = SolunaCart.toggleFavorite(productId);
+            if (!SolunaAuth.isCustomerLoggedIn()) return;
+            btn.classList.toggle("active", added);
+            const icon = btn.querySelector("i");
+            if (icon) icon.className = added ? "bi bi-heart-fill" : "bi bi-heart";
+        }
+    </script>
+</body>
+</html>

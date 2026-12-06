@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ödeme | Soluna</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+
+        .payment-card {
+            background: linear-gradient(135deg, #173f35, #286653);
+            color: white;
+            border-radius: 20px;
+            padding: 28px;
+            min-height: 220px;
+            max-width: 420px;
+            box-shadow: 0 15px 30px #173f3525;
+            margin: 0 auto 30px;
+        }
+
+        .card-chip {
+            width: 48px;
+            height: 36px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #f5dfa0, #ad914d);
+        }
+
+        .card-number {
+            font-size: clamp(16px, 4vw, 23px);
+            letter-spacing: 3px;
+            margin: 25px 0;
+        }
+
+        .payment-option {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: #286653;
+            background: #f2f8f4;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header id="solunaHeaderMount" class="sticky-top"></header>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <span class="section-pretitle">Alışveriş</span>
+        <h1 class="section-title">Ödeme Bilgileri</h1>
+        <p class="text-muted">
+            Sepetim → Teslimat → Ödeme → Sipariş Onayı
+        </p>
+    </div>
+
+    <div class="row g-4" id="paymentContent">
+
+        <div class="col-lg-7">
+
+            <div class="bg-white border rounded-4 p-4 shadow-sm">
+
+                <h2 class="h5 fw-bold mb-4">Ödeme Yöntemi</h2>
+
+                <label class="payment-option d-flex align-items-center gap-3 mb-3">
+
+                    <input type="radio" name="method" value="card" checked>
+
+                    <i class="bi bi-credit-card fs-4"></i>
+
+                    <span>Kredi / Banka Kartı</span>
+
+                </label>
+
+                <label class="payment-option d-flex align-items-center gap-3 mb-4">
+
+                    <input type="radio" name="method" value="cash">
+
+                    <i class="bi bi-cash-stack fs-4"></i>
+
+                    <span>Kapıda Ödeme</span>
+
+                </label>
+
+                <form id="paymentForm">
+
+                    <div id="cardFields">
+
+                        <div class="payment-card">
+
+                            <div class="d-flex justify-content-between">
+                                <strong class="fs-4">Soluna.</strong>
+                                <i class="bi bi-wifi fs-4"></i>
+                            </div>
+
+                            <div class="card-chip mt-3"></div>
+
+                            <div class="card-number">
+                                4242 4242 4242 4242
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-end">
+
+                                <div>
+                                    <small>KART SAHİBİ</small>
+                                    <div>TEST KULLANICI</div>
+                                </div>
+
+                                <div>
+                                    <small>SON KULLANMA</small>
+                                    <div>12/30</div>
+                                </div>
+
+                                <strong class="fst-italic fs-4">VISA</strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kart Üzerindeki İsim</label>
+                            <input class="form-control" value="TEST KULLANICI" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Kart Numarası</label>
+                            <input class="form-control" value="4242 4242 4242 4242" readonly>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+
+                            <div class="col-6">
+                                <label class="form-label">Son Kullanma Tarihi</label>
+                                <input class="form-control" value="12/30" readonly>
+                            </div>
+
+                            <div class="col-6">
+                                <label class="form-label">CVV</label>
+                                <input class="form-control" value="123" readonly>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ödeme Seçeneği</label>
+                            <select class="form-select">
+                                <option>Tek Çekim</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <p class="small text-muted">
+                        <i class="bi bi-info-circle"></i>
+                        Test ödeme sistemi. Gerçek kart bilgileri alınmaz ve ücret tahsil edilmez.
+                    </p>
+
+                    <button type="submit" id="payButton"
+                            class="btn btn-soluna w-100 py-3">
+
+                        <i class="bi bi-check-circle me-2"></i>
+                        Ödemeyi Tamamla
+
+                    </button>
+
+                    <div id="paymentError"
+                         class="alert alert-danger d-none mt-3"></div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="bg-white border rounded-4 p-4 shadow-sm">
+
+                <h2 class="h5 fw-bold mb-4">Sipariş Özeti</h2>
+
+                <div id="orderSummary"></div>
+
+                <hr>
+
+                <h3 class="h6 fw-bold">Teslimat Adresi</h3>
+
+                <p id="deliveryName" class="fw-bold mb-1"></p>
+                <p id="deliveryAddress" class="text-muted small"></p>
+                <p id="deliveryPhone" class="small"></p>
+
+                <a href="sepet.html" class="btn btn-soluna-outline btn-sm">
+                    Teslimat Bilgilerini Düzenle
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="successContent" class="d-none"></div>
+
+</main>
+
+<div id="solunaFooterMount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script src="js/sepet.js"></script>
+<script src="js/siparis.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const customer = SolunaAuth.getCustomerSession();
+
+    if (!customer) {
+        location.href = "login.html?redirect=sepet.html";
+        return;
+    }
+
+    let delivery;
+
+    try {
+        delivery = JSON.parse(
+            sessionStorage.getItem("soluna_checkout")
+        );
+    } catch {
+        delivery = null;
+    }
+
+    const summary = SolunaCart.getDetailedCart();
+
+    if (
+        !delivery ||
+        delivery.customerId !== customer.id ||
+        !summary.items.length ||
+        summary.hasStockIssue
+    ) {
+        location.href = "sepet.html";
+        return;
+    }
+
+    const esc = SolunaDB.escapeHtml;
+    const price = SolunaDB.formatPrice;
+
+    document.getElementById("deliveryName").textContent =
+        delivery.fullName;
+
+    document.getElementById("deliveryAddress").textContent =
+        delivery.address;
+
+    document.getElementById("deliveryPhone").textContent =
+        delivery.phone;
+
+    document.getElementById("orderSummary").innerHTML = `
+
+        ${summary.items.map(item => `
+
+            <div class="d-flex justify-content-between gap-3 mb-3">
+
+                <span class="small">
+                    ${esc(item.product.name)} × ${item.quantity}
+                </span>
+
+                <strong class="small">
+                    ${price(item.lineTotal)}
+                </strong>
+
+            </div>
+
+        `).join("")}
+
+        <hr>
+
+        <div class="d-flex justify-content-between mb-2">
+            <span>Ara Toplam</span>
+            <strong>${price(summary.subtotal)}</strong>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+            <span>İndirim</span>
+            <span class="text-success">-${price(summary.discount)}</span>
+        </div>
+
+        <div class="d-flex justify-content-between mb-3">
+            <span>Kargo</span>
+            <span class="text-success">Ücretsiz</span>
+        </div>
+
+        <div class="d-flex justify-content-between border-top pt-3">
+            <strong>Toplam</strong>
+            <strong class="fs-4 text-success">${price(summary.total)}</strong>
+        </div>
+
+    `;
+
+    document.querySelectorAll("[name='method']").forEach(input => {
+
+        input.addEventListener("change", function () {
+
+            const isCard = this.value === "card";
+
+            document.getElementById("cardFields")
+                .classList.toggle("d-none", !isCard);
+
+            document.getElementById("payButton").textContent =
+                isCard ? "Ödemeyi Tamamla" : "Siparişi Onayla";
+
+        });
+
+    });
+
+    document.getElementById("paymentForm").onsubmit = function (event) {
+
+        event.preventDefault();
+
+        const button = document.getElementById("payButton");
+        const errorBox = document.getElementById("paymentError");
+
+        button.disabled = true;
+        errorBox.classList.add("d-none");
+
+        const method = document.querySelector(
+            "[name='method']:checked"
+        ).value;
+
+        const result = SolunaOrders.createOrder({
+            ...delivery,
+            paymentMethod: method
+        });
+
+        if (!result.ok) {
+
+            errorBox.textContent = result.message;
+            errorBox.classList.remove("d-none");
+            button.disabled = false;
+            return;
+        }
+
+        sessionStorage.removeItem("soluna_checkout");
+
+        SolunaUI.updateCartBadge();
+
+        document.getElementById("paymentContent")
+            .classList.add("d-none");
+
+        const success = document.getElementById("successContent");
+
+        success.classList.remove("d-none");
+
+        success.innerHTML = `
+
+            <div class="bg-white border rounded-4 p-5 text-center shadow-sm">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size:75px"></i>
+
+                <h2 class="mt-4">Siparişiniz Alındı!</h2>
+
+                <p class="text-muted">
+                    Soluna'yı tercih ettiğiniz için teşekkür ederiz.
+                </p>
+
+                <div class="bg-light rounded-3 p-4 my-4">
+
+                    <p>Sipariş Numarası:
+                        <strong>${esc(result.order.id)}</strong>
+                    </p>
+
+                    <p>Ödeme Yöntemi:
+                        <strong>${esc(result.order.paymentMethod)}</strong>
+                    </p>
+
+                    <p>Toplam:
+                        <strong>${price(result.order.total)}</strong>
+                    </p>
+
+                    <p class="mb-0">
+                        Durum: Sipariş alındı
+                    </p>
+
+                </div>
+
+                <a href="siparislerim.html" class="btn btn-soluna m-1">
+                    Siparişlerime Git
+                </a>
+
+                <a href="urunler.html" class="btn btn-soluna-outline m-1">
+                    Alışverişe Devam Et
+                </a>
+
+            </div>
+
+        `;
+
+        window.scrollTo({top: 0, behavior: "smooth"});
+
+    };
+
+});
+
+</script>
+
+</body>
+</html>

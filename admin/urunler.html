@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ürün Yönetimi | Soluna Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+            <div class="admin-panel-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div class="d-flex flex-wrap gap-2 flex-grow-1">
+                        <input type="text" id="prodSearchInput" class="form-control form-control-sm" style="max-width: 240px;" placeholder="Ürün ara...">
+                        <select id="prodCatFilter" class="form-select form-select-sm" style="max-width: 200px;">
+                            <option value="all">Tüm Kategoriler</option>
+                        </select>
+                        <select id="prodStatusFilter" class="form-select form-select-sm" style="max-width: 150px;">
+                            <option value="all">Tüm Durumlar</option>
+                            <option value="active">Aktif</option>
+                            <option value="passive">Pasif</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-soluna btn-sm" id="openNewProductBtn">
+                        <i class="bi bi-plus-lg"></i> Yeni Ürün Ekle
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Görsel</th>
+                                <th>Ürün Adı</th>
+                                <th>Kategori</th>
+                                <th>Fiyat / İndirim</th>
+                                <th>Stok</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="adminFooterMount"></div>
+    </div>
+
+    <!-- Ürün Ekle / Düzenle Modalı -->
+    <div class="modal fade" id="productEditModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title h6 fw-bold mb-0" id="prodModalTitle">Yeni Ürün Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <form id="adminProductForm">
+                    <input type="hidden" id="prodId">
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label for="prodName" class="form-label small fw-bold">Ürün Adı *</label>
+                                <input type="text" id="prodName" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="prodCategory" class="form-label small fw-bold">Kategori *</label>
+                                <select id="prodCategory" class="form-select form-select-sm" required></select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="prodPrice" class="form-label small fw-bold">Fiyat (₺) *</label>
+                                <input type="number" id="prodPrice" class="form-control form-control-sm" min="1" step="0.01" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="prodDiscountPrice" class="form-label small fw-bold">İndirimli Fiyat (₺)</label>
+                                <input type="number" id="prodDiscountPrice" class="form-control form-control-sm" min="0" step="0.01" placeholder="Opsiyonel">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="prodStock" class="form-label small fw-bold">Stok Adedi *</label>
+                                <input type="number" id="prodStock" class="form-control form-control-sm" min="0" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="prodUnit" class="form-label small fw-bold">Birim</label>
+                                <input type="text" id="prodUnit" class="form-control form-control-sm" placeholder="Örn: 10 Kg / Adet">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="prodBrand" class="form-label small fw-bold">Marka</label>
+                                <input type="text" id="prodBrand" class="form-control form-control-sm">
+                            </div>
+                            <div class="col-md-8">
+                                <label for="prodImage" class="form-label small fw-bold">Görsel yolu *</label>
+                                <input type="text" id="prodImage" class="form-control form-control-sm" placeholder="fotolar/urunler/..." required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="prodBadge" class="form-label small fw-bold">Etiket / Rozet</label>
+                                <input type="text" id="prodBadge" class="form-control form-control-sm" placeholder="Örn: Çok Satan">
+                            </div>
+                            <div class="col-12">
+                                <label for="prodDescription" class="form-label small fw-bold">Ürün Açıklaması *</label>
+                                <textarea id="prodDescription" rows="3" class="form-control form-control-sm" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="prodUsage" class="form-label small fw-bold">Kullanım bilgileri</label>
+                                <textarea id="prodUsage" rows="2" class="form-control form-control-sm"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="prodFeatures" class="form-label small fw-bold">Özellikler (Her satıra bir özellik)</label>
+                                <textarea id="prodFeatures" rows="3" class="form-control form-control-sm" placeholder="Örn: Tahılsız doğal içerik"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="prodActive" checked>
+                                    <label class="form-check-label small fw-semibold" for="prodActive">Ürün Müşterilere Görünür (Aktif)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn btn-sm btn-soluna">Ürünü Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!SolunaAdminUI.initAdminShell("Ürün Yönetimi")) return;
+            const esc = SolunaDB.escapeHtml;
+
+            const searchEl = document.getElementById("prodSearchInput");
+            const catFilterEl = document.getElementById("prodCatFilter");
+            const statusFilterEl = document.getElementById("prodStatusFilter");
+            const tbody = document.getElementById("adminProductsTbody");
+            const modalEl = document.getElementById("productEditModal");
+
+            function loadCategoryDropdowns() {
+                const cats = SolunaDB.getCategories();
+                catFilterEl.innerHTML = `<option value="all">Tüm Kategoriler</option>` + cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+                document.getElementById("prodCategory").innerHTML = cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+            }
+
+            function renderTable() {
+                const q = (searchEl.value || "").trim().toLowerCase();
+                const cat = catFilterEl.value;
+                const st = statusFilterEl.value;
+                const categories = SolunaDB.getCategories();
+
+                let list = SolunaDB.getProducts();
+                if (cat !== "all") list = list.filter(p => p.category === cat);
+                if (st === "active") list = list.filter(p => p.active !== false);
+                if (st === "passive") list = list.filter(p => p.active === false);
+                if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Ürün bulunamadı.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = list.map(p => {
+                    const cName = (categories.find(c => c.id === p.category) || {}).name || p.category;
+                    const hasDisc = p.discountPrice && p.discountPrice < p.price;
+                    return `
+                        <tr>
+                            <td><img src="${esc(SolunaDB.resolveAsset(p.image))}" alt="${esc(p.name)}" class="admin-thumb" style="object-fit:contain;background:#f7f4ec;"></td>
+                            <td>
+                                <strong>${esc(p.name)}</strong>
+                                <div class="text-muted" style="font-size: 11.5px;">${esc(p.unit || "")}</div>
+                            </td>
+                            <td>${esc(cName)}</td>
+                            <td>
+                                ${hasDisc
+                                    ? `<span class="text-muted text-decoration-line-through me-1">${SolunaDB.formatPrice(p.price)}</span><strong class="text-success">${SolunaDB.formatPrice(p.discountPrice)}</strong>`
+                                    : `<strong>${SolunaDB.formatPrice(p.price)}</strong>`}
+                            </td>
+                            <td>
+                                <span class="badge ${p.stock <= 0 ? "bg-danger" : p.stock <= 5 ? "bg-warning text-dark" : "bg-light text-dark border"}">${p.stock} Adet</span>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm ${p.active !== false ? "btn-success" : "btn-outline-secondary"}" onclick="toggleProdActive('${esc(p.id)}')">
+                                    ${p.active !== false ? "Aktif" : "Pasif"}
+                                </button>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="editProduct('${esc(p.id)}')" title="Düzenle"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteProduct('${esc(p.id)}')" title="Sil"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            document.getElementById("openNewProductBtn").addEventListener("click", () => {
+                document.getElementById("prodModalTitle").textContent = "Yeni Ürün Ekle";
+                document.getElementById("adminProductForm").reset();
+                document.getElementById("prodId").value = "";
+                document.getElementById("prodActive").checked = true;
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            });
+
+            window.editProduct = function (id) {
+                const p = SolunaDB.getProducts().find(item => item.id === id);
+                if (!p) return;
+                document.getElementById("prodModalTitle").textContent = "Ürünü Düzenle";
+                document.getElementById("prodId").value = p.id;
+                document.getElementById("prodName").value = p.name;
+                document.getElementById("prodBrand").value = p.brand || "";
+                document.getElementById("prodCategory").value = p.category;
+                document.getElementById("prodPrice").value = p.price;
+                document.getElementById("prodDiscountPrice").value = p.discountPrice || "";
+                document.getElementById("prodStock").value = p.stock;
+                document.getElementById("prodUnit").value = p.unit || "";
+                document.getElementById("prodImage").value = p.image;
+                document.getElementById("prodBadge").value = p.badge || "";
+                document.getElementById("prodDescription").value = p.description || "";
+                document.getElementById("prodUsage").value = p.usage || "";
+                document.getElementById("prodFeatures").value = (p.features || []).join("\n");
+                document.getElementById("prodActive").checked = p.active !== false;
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            };
+
+            window.toggleProdActive = function (id) {
+                const list = SolunaDB.getProducts();
+                const p = list.find(i => i.id === id);
+                if (!p) return;
+                p.active = p.active === false;
+                SolunaDB.saveProducts(list);
+                renderTable();
+                SolunaAdminUI.showToast("Ürün görünürlük durumu güncellendi.");
+            };
+
+            window.deleteProduct = function (id) {
+                SolunaAdminUI.confirmDelete("Bu ürünü katalogdan kalıcı olarak silmek istiyor musunuz?", () => {
+                    const list = SolunaDB.getProducts().filter(i => i.id !== id);
+                    SolunaDB.saveProducts(list);
+                    renderTable();
+                    SolunaAdminUI.showToast("Ürün silindi.");
+                });
+            };
+
+            document.getElementById("adminProductForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const id = document.getElementById("prodId").value;
+                const price = Number(document.getElementById("prodPrice").value);
+                const discRaw = document.getElementById("prodDiscountPrice").value;
+                const discountPrice = discRaw && Number(discRaw) > 0 ? Number(discRaw) : null;
+
+                if (discountPrice !== null && discountPrice >= price) {
+                    SolunaAdminUI.showToast("İndirimli fiyat normal fiyattan düşük olmalıdır.", "error");
+                    return;
+                }
+
+                const features = document.getElementById("prodFeatures").value
+                    .split("\n")
+                    .map(s => s.trim())
+                    .filter(Boolean);
+
+                const category = document.getElementById("prodCategory").value;
+                const payload = {
+                    id: id || SolunaDB.generateId("prod"),
+                    name: document.getElementById("prodName").value.trim(),
+                    brand: document.getElementById("prodBrand").value.trim(),
+                    category,
+                    tags: [category],
+                    price,
+                    discountPrice,
+                    stock: Number(document.getElementById("prodStock").value),
+                    unit: document.getElementById("prodUnit").value.trim(),
+                    image: document.getElementById("prodImage").value.trim(),
+                    badge: document.getElementById("prodBadge").value.trim(),
+                    description: document.getElementById("prodDescription").value.trim(),
+                    usage: document.getElementById("prodUsage").value.trim(),
+                    features,
+                    active: document.getElementById("prodActive").checked
+                };
+
+                const list = SolunaDB.getProducts();
+                if (id) {
+                    const idx = list.findIndex(i => i.id === id);
+                    if (idx !== -1) {
+                        payload.tags = Array.from(new Set([...(list[idx].tags || []), category]));
+                        list[idx] = Object.assign({}, list[idx], payload);
+                    }
+                } else {
+                    list.unshift(payload);
+                }
+
+                SolunaDB.saveProducts(list);
+                bootstrap.Modal.getInstance(modalEl).hide();
+                renderTable();
+                SolunaAdminUI.showToast(id ? "Ürün güncellendi." : "Yeni ürün eklendi.");
+            });
+
+            searchEl.addEventListener("input", renderTable);
+            catFilterEl.addEventListener("change", renderTable);
+            statusFilterEl.addEventListener("change", renderTable);
+
+            loadCategoryDropdowns();
+            renderTable();
+        });
+    </script>
+</body>
+</html>

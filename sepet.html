@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sepetim | Soluna</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<header id="solunaHeaderMount" class="sticky-top"></header>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <span class="section-pretitle">Alışveriş</span>
+        <h1 class="section-title">Sepetim</h1>
+        <p class="text-muted">
+            Sepetim → Teslimat → Ödeme → Sipariş Onayı
+        </p>
+    </div>
+
+    <div id="cartContent"></div>
+
+</main>
+
+<div id="solunaFooterMount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script src="js/sepet.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const customer = SolunaAuth.getCustomerSession();
+
+    if (!customer) {
+        location.href = "login.html?redirect=sepet.html";
+        return;
+    }
+
+    const esc = SolunaDB.escapeHtml;
+    const price = SolunaDB.formatPrice;
+
+    function renderCart() {
+
+        const summary = SolunaCart.getDetailedCart();
+        const mount = document.getElementById("cartContent");
+
+        if (!summary.items.length) {
+
+            mount.innerHTML = `
+                <div class="text-center bg-white border rounded-4 p-5">
+                    <i class="bi bi-cart3 display-3 text-success"></i>
+                    <h3 class="mt-3">Sepetiniz henüz boş</h3>
+                    <p class="text-muted">Dostunuz için ürünlerimizi keşfedin.</p>
+                    <a href="urunler.html" class="btn btn-soluna">
+                        Alışverişe Başla
+                    </a>
+                </div>
+            `;
+
+            SolunaUI.updateCartBadge();
+            return;
+        }
+
+        mount.innerHTML = `
+
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="bg-white border rounded-4 p-4 shadow-sm">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="h5 mb-0">Sepetinizdeki Ürünler</h2>
+
+                            <button class="btn btn-sm btn-outline-danger" id="clearCart">
+                                <i class="bi bi-trash"></i> Sepeti Temizle
+                            </button>
+                        </div>
+
+                        ${summary.hasStockIssue ? `
+                            <div class="alert alert-warning">
+                                Bazı ürünlerin adedi mevcut stok miktarını aşıyor.
+                            </div>
+                        ` : ""}
+
+                        ${summary.items.map(entry => `
+
+                            <div class="row align-items-center g-3 border-bottom py-3">
+
+                                <div class="col-3 col-md-2">
+                                    <img src="${esc(SolunaDB.resolveAsset(entry.product.image))}"
+                                         alt="${esc(entry.product.name)}"
+                                         class="img-fluid rounded"
+                                         style="width:85px;height:85px;object-fit:contain;background:#fff;padding:4px">
+                                </div>
+
+                                <div class="col-9 col-md-4">
+                                    <a href="urun-detay.html?id=${encodeURIComponent(entry.product.id)}"
+                                       class="fw-bold text-dark">
+                                        ${esc(entry.product.name)}
+                                    </a>
+                                    <div class="small text-muted mt-1">
+                                        ${price(entry.finalUnitPrice)}
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-md-3">
+                                    <div class="input-group input-group-sm">
+                                        <button class="btn btn-outline-secondary"
+                                                data-id="${esc(entry.product.id)}"
+                                                data-delta="-1">−</button>
+
+                                        <input class="form-control text-center"
+                                               value="${entry.quantity}" readonly>
+
+                                        <button class="btn btn-outline-secondary"
+                                                data-id="${esc(entry.product.id)}"
+                                                data-delta="1">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-4 col-md-2 fw-bold">
+                                    ${price(entry.lineTotal)}
+                                </div>
+
+                                <div class="col-2 col-md-1">
+                                    <button class="btn btn-sm btn-outline-danger"
+                                            data-remove="${esc(entry.product.id)}">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        `).join("")}
+
+                        <a href="urunler.html" class="btn btn-soluna-outline mt-4">
+                            <i class="bi bi-arrow-left"></i>
+                            Alışverişe Devam Et
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="bg-white border rounded-4 p-4 shadow-sm">
+
+                        <h2 class="h5 fw-bold mb-4">Sipariş Özeti</h2>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Ara Toplam</span>
+                            <strong>${price(summary.subtotal)}</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>İndirim</span>
+                            <span class="text-success">-${price(summary.discount)}</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span>Kargo</span>
+                            <span class="text-success">Ücretsiz</span>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between mb-4">
+                            <strong>Toplam</strong>
+                            <strong class="fs-4 text-success">${price(summary.total)}</strong>
+                        </div>
+
+                        <form id="deliveryForm">
+
+                            <h3 class="h6 fw-bold">Teslimat Bilgileri</h3>
+
+                            <label class="form-label small">Ad Soyad</label>
+                            <input id="fullName" class="form-control mb-3"
+                                   value="${esc(customer.firstName + " " + customer.lastName)}"
+                                   required>
+
+                            <label class="form-label small">Telefon</label>
+                            <input id="phone" type="tel" class="form-control mb-3"
+                                   value="${esc(customer.phone || "")}" required>
+
+                            <div class="row g-2 mb-3">
+
+                                <div class="col-6">
+                                    <label class="form-label small">İl</label>
+                                    <input id="city" class="form-control" required>
+                                </div>
+
+                                <div class="col-6">
+                                    <label class="form-label small">İlçe</label>
+                                    <input id="district" class="form-control" required>
+                                </div>
+
+                            </div>
+
+                            <label class="form-label small">Mahalle ve Açık Adres</label>
+                            <textarea id="address" class="form-control mb-3"
+                                      rows="3" required></textarea>
+
+                            <label class="form-label small">Posta Kodu</label>
+                            <input id="postalCode" class="form-control mb-3"
+                                   inputmode="numeric" pattern="[0-9]{5}" maxlength="5">
+
+                            <label class="form-label small">Teslimat Notu</label>
+                            <textarea id="note" class="form-control mb-3" rows="2"></textarea>
+
+                            <button class="btn btn-soluna w-100"
+                                    ${summary.hasStockIssue ? "disabled" : ""}>
+                                Ödemeye Geç
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("clearCart").onclick = function () {
+
+            SolunaUI.showConfirm("Sepetiniz temizlensin mi?", function () {
+                SolunaCart.clearCart();
+                renderCart();
+            });
+
+        };
+
+        mount.querySelectorAll("[data-delta]").forEach(button => {
+
+            button.onclick = function () {
+                SolunaCart.updateQuantity(
+                    button.dataset.id,
+                    Number(button.dataset.delta)
+                );
+                renderCart();
+            };
+
+        });
+
+        mount.querySelectorAll("[data-remove]").forEach(button => {
+
+            button.onclick = function () {
+                SolunaCart.removeFromCart(button.dataset.remove);
+                renderCart();
+            };
+
+        });
+
+        document.getElementById("deliveryForm").onsubmit = function (event) {
+
+            event.preventDefault();
+
+            const value = id => document.getElementById(id).value.trim();
+
+            const delivery = {
+                customerId: customer.id,
+                fullName: value("fullName"),
+                phone: value("phone"),
+                address: value("address") + ", " +
+                         value("district") + " / " +
+                         value("city") + " " +
+                         value("postalCode"),
+                note: value("note")
+            };
+
+            sessionStorage.setItem(
+                "soluna_checkout",
+                JSON.stringify(delivery)
+            );
+
+            location.href = "odeme.html";
+        };
+
+        SolunaUI.updateCartBadge();
+
+    }
+
+    renderCart();
+
+});
+
+</script>
+
+</body>
+</html>

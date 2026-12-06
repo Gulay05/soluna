@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorilerim | Soluna</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+        <section class="page-title-band">
+            <div class="container">
+                <nav aria-label="breadcrumb" class="soluna-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item"><a href="profil.html">Hesabım</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Favorilerim</li>
+                    </ol>
+                </nav>
+                <h1>Favori Ürünlerim</h1>
+                <p>Beğendiğiniz ürünleri buradan sepetinize ekleyebilir veya favorilerden çıkarabilirsiniz.</p>
+            </div>
+        </section>
+
+        <section class="pb-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-3">
+                        <div class="bg-white p-3 rounded-3 border shadow-sm">
+                            <nav class="nav flex-column">
+                                <a class="portal-nav-item" href="profil.html"><i class="bi bi-person-vcard"></i> Kişisel Bilgilerim</a>
+                                <a class="portal-nav-item" href="siparislerim.html"><i class="bi bi-bag-check"></i> Siparişlerim</a>
+                                <a class="portal-nav-item" href="randevularim.html"><i class="bi bi-calendar2-check"></i> Randevularım</a>
+                                <a class="portal-nav-item active" href="favoriler.html"><i class="bi bi-heart"></i> Favorilerim</a>
+                                <button type="button" class="portal-nav-item text-danger border-0 bg-transparent text-start w-100 mt-2" onclick="SolunaAuth.logoutCustomer()">
+                                    <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-9">
+                        <div class="row g-4" id="favoritesGridContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const customer = SolunaAuth.guardCustomerPage();
+            if (!customer) return;
+
+            const esc = SolunaDB.escapeHtml;
+            const grid = document.getElementById("favoritesGridContainer");
+
+            function renderFavorites() {
+                const favIds = SolunaCart.getFavorites();
+                const products = SolunaDB.getProducts().filter(p => p.active !== false && favIds.includes(p.id));
+
+                if (products.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state-box">
+                                <i class="bi bi-heart"></i>
+                                <h2 class="h5 fw-bold">Favori Listeniz Boş</h2>
+                                <p class="small text-muted mb-3">Ürünlerimiz sayfasından kalp simgesine tıklayarak favorilerinize ürün ekleyebilirsiniz.</p>
+                                <a href="urunler.html" class="btn btn-soluna btn-sm">Ürünleri Keşfet</a>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = products.map(p => {
+                    const hasDiscount = p.discountPrice && p.discountPrice < p.price;
+                    return `
+                        <div class="col-md-6 col-xl-4">
+                            <div class="product-card">
+                                <div class="card-img-wrapper">
+                                    <a href="urun-detay.html?id=${encodeURIComponent(p.id)}">
+                                        <img src="${esc(SolunaDB.resolveAsset(p.image))}" alt="${esc(p.name)}" class="product-photo">
+                                    </a>
+                                    <button type="button" class="fav-toggle-btn active" onclick="removeFav('${esc(p.id)}')" aria-label="Favoriden çıkar">
+                                        <i class="bi bi-heart-fill"></i>
+                                    </button>
+                                </div>
+                                <div class="p-3 d-flex flex-column flex-grow-1">
+                                    <h3 class="h6 fw-bold mb-2">${esc(p.name)}</h3>
+                                    <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                                        <span class="price-tag fs-6">${SolunaDB.formatPrice(hasDiscount ? p.discountPrice : p.price)}</span>
+                                        <button type="button" class="btn btn-sm btn-soluna" onclick="SolunaCart.addToCart('${esc(p.id)}', 1)" ${p.stock <= 0 ? "disabled" : ""}>
+                                            <i class="bi bi-cart-plus"></i> Sepete Ekle
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            window.removeFav = function (productId) {
+                SolunaCart.toggleFavorite(productId);
+                renderFavorites();
+            };
+
+            renderFavorites();
+        });
+    </script>
+</body>
+</html>

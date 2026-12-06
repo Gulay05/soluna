@@ -1,0 +1,1315 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluna | Veteriner Kliniği, Petshop ve Sahiplendirme</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+
+        <!-- ANA SAYFA SLIDER -->
+
+        <section class="hero-slider-section"
+                 aria-label="Öne Çıkan Ürün ve Hizmetler">
+
+            <div class="container">
+
+                <div id="solunaMainCarousel"
+                     class="carousel slide"
+                     data-bs-ride="carousel"
+                     data-bs-interval="5500">
+
+                    <div class="carousel-inner"
+                         id="homeSliderInner"></div>
+
+                    <div class="hero-slider-nav">
+
+                        <div class="hero-indicators-clean"
+                             id="homeSliderIndicators"></div>
+
+                        <div class="d-flex gap-2">
+
+                            <button class="carousel-nav-btn"
+                                    type="button"
+                                    data-bs-target="#solunaMainCarousel"
+                                    data-bs-slide="prev"
+                                    aria-label="Önceki slayt">
+
+                                <i class="bi bi-chevron-left"></i>
+
+                            </button>
+
+                            <button class="carousel-nav-btn"
+                                    type="button"
+                                    data-bs-target="#solunaMainCarousel"
+                                    data-bs-slide="next"
+                                    aria-label="Sonraki slayt">
+
+                                <i class="bi bi-chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HİZMETLER VE BİRİMLERİMİZ -->
+
+        <section class="py-5" id="hizmetler">
+
+            <div class="container py-2">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+
+                    <div>
+
+                        <span class="section-pretitle"
+                              id="homeHeroBadge">
+
+                            Hizmet Alanlarımız
+
+                        </span>
+
+                        <h2 class="section-title mb-1"
+                            id="homeServicesTitle">
+
+                            Can Dostlarımızın İhtiyacı Olan Her Şey
+
+                        </h2>
+
+                        <p class="section-desc mb-0"
+                           id="homeServicesDesc">
+
+                            Klinik tedavisi, güvenilir beslenme,
+                            pet kuaför ve sıcak bir yuva için
+                            uzman ekibimizle hizmetinizdeyiz.
+
+                        </p>
+
+                    </div>
+
+                    <a href="birimler.html"
+                       class="btn btn-soluna-outline">
+
+                        Tüm Birimlerimiz
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="row g-4" id="homeUnitsGrid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- PETSHOP ÜRÜNLERİ -->
+
+        <section class="py-5"
+                 style="background-color: var(--sol-bg-subtle);">
+
+            <div class="container py-2">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+
+                    <div>
+
+                        <span class="section-pretitle">
+                            Soluna Petshop
+                        </span>
+
+                        <h2 class="section-title mb-1">
+                            Öne Çıkan Ürünlerimiz
+                        </h2>
+
+                        <p class="section-desc mb-0">
+
+                            Veteriner hekimlerimiz tarafından seçilen
+                            sağlıklı mamalar, bakım ürünleri ve aksesuarlar.
+
+                        </p>
+
+                    </div>
+
+                    <a href="urunler.html"
+                       class="btn btn-soluna-outline">
+
+                        Tüm Ürünleri Gör
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="row g-4"
+                     id="homeFeaturedProducts"></div>
+
+            </div>
+
+        </section>
+
+        <!-- SAHİPLENDİRME -->
+
+        <section class="py-5" id="sahiplendirme">
+
+            <div class="container py-2">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+
+                    <div>
+
+                        <span class="section-pretitle">
+                            Sıcak Bir Yuva
+                        </span>
+
+                        <h2 class="section-title mb-1">
+
+                            Yeni Yuvalarını Bekleyen Dostlarımız
+
+                        </h2>
+
+                        <p class="section-desc mb-0">
+
+                            Satın almayın, sahiplenin.
+                            Can dostlarımız sizi bekliyor.
+
+                        </p>
+
+                    </div>
+
+                    <a href="sahiplendirme.html"
+                       class="btn btn-soluna-outline">
+
+                        Tüm İlanları İncele
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <figure class="adoption-intro">
+                    <img src="fotolar/sahiplendirme.jpeg"
+                         alt="Barınakta yuva bekleyen yavru köpekler">
+                </figure>
+
+                <div class="row g-4"
+                     id="homeAdoptionGrid"></div>
+
+            </div>
+
+        </section>
+
+        <!-- DUYURULAR VE KAMPANYALAR -->
+
+        <section class="py-5"
+                 id="duyurular"
+                 style="background-color: var(--sol-bg-subtle);">
+
+            <div class="container py-2">
+
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+
+                    <div>
+
+                        <span class="section-pretitle">
+                            Klinikten Haberler
+                        </span>
+
+                        <h2 class="section-title mb-1">
+
+                            Duyurular ve Kampanyalar
+
+                        </h2>
+
+                        <p class="section-desc mb-0">
+
+                            Ücretsiz aşı günleri, kampanyalar
+                            ve sahiplendirme etkinliklerimiz.
+
+                        </p>
+
+                    </div>
+
+                    <a href="duyurular.html"
+                       class="btn btn-soluna-outline">
+
+                        Daha Fazla Duyuru
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+                <div class="row g-4"
+                     id="homeAnnouncementsArea"></div>
+
+            </div>
+
+        </section>
+
+        <!-- SAYILARLA SOLUNA -->
+
+        <section class="impact-metrics-bar">
+
+            <div class="container">
+
+                <div class="row g-0 text-center text-md-start">
+
+                    <div class="col-6 col-md-3 metric-column">
+
+                        <div class="metric-number"
+                             id="homeStatAdopted">0</div>
+
+                        <div class="metric-title">
+                            Yuva Bulan Can
+                        </div>
+
+                        <div class="metric-sub">
+                            Tamamlanan sahiplendirmeler
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-md-3 metric-column">
+
+                        <div class="metric-number"
+                             id="homeStatAppointments">0</div>
+
+                        <div class="metric-title">
+                            Kayıtlı Randevu
+                        </div>
+
+                        <div class="metric-sub">
+                            Sistemdeki randevular
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-md-3 metric-column">
+
+                        <div class="metric-number"
+                             id="homeStatProducts">0</div>
+
+                        <div class="metric-title">
+                            Petshop Ürünü
+                        </div>
+
+                        <div class="metric-sub">
+                            Aktif ürünler
+                        </div>
+
+                    </div>
+
+                    <div class="col-6 col-md-3 metric-column"
+                         style="border-right: none;">
+
+                        <div class="metric-number"
+                             id="homeStatCustomers">0</div>
+
+                        <div class="metric-title">
+                            Kayıtlı Müşteri
+                        </div>
+
+                        <div class="metric-sub">
+                            Soluna ailesi üyeleri
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-4 pt-2">
+
+                    <a href="istatistikler.html"
+                       class="fw-semibold small">
+
+                        <i class="bi bi-bar-chart-line me-1"></i>
+
+                        Sayılarla Soluna İstatistik Sayfasına Git
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SIKÇA SORULAN SORULAR -->
+
+        <section class="py-5">
+
+            <div class="container py-2">
+
+                <div class="row g-4 align-items-start">
+
+                    <div class="col-lg-4">
+
+                        <span class="section-pretitle">
+                            Merak Edilenler
+                        </span>
+
+                        <h2 class="section-title">
+                            Sıkça Sorulan Sorular
+                        </h2>
+
+                        <p class="section-desc">
+
+                            Randevu, sahiplendirme, petshop siparişleri
+                            ve klinik işleyişimiz hakkında
+                            sık sorulan sorular.
+
+                        </p>
+
+                        <a href="iletisim.html"
+                           class="btn btn-soluna btn-sm mt-2">
+
+                            Başka Bir Sorum Var
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-lg-8">
+
+                        <div class="accordion soluna-faq"
+                             id="solunaFaqAccordion">
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+
+                                    <button class="accordion-button"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#faq1"
+                                            aria-expanded="true">
+
+                                        Veteriner veya pet kuaför
+                                        randevusunu nasıl alabilirim?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faq1"
+                                     class="accordion-collapse collapse show"
+                                     data-bs-parent="#solunaFaqAccordion">
+
+                                    <div class="accordion-body small text-secondary">
+
+                                        Müşteri hesabınıza giriş yaptıktan sonra
+                                        Randevu Al sayfasından evcil hayvan
+                                        bilgilerinizi, hizmeti ve uygun
+                                        tarih ile saat dilimini seçebilirsiniz.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#faq2"
+                                            aria-expanded="false">
+
+                                        Sahiplendirme başvurusu ücretli mi?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faq2"
+                                     class="accordion-collapse collapse"
+                                     data-bs-parent="#solunaFaqAccordion">
+
+                                    <div class="accordion-body small text-secondary">
+
+                                        Sahiplendirme başvuruları ücretsizdir.
+                                        Müşteri hesabınıza giriş yaparak
+                                        beğendiğiniz dostumuz için başvuru
+                                        oluşturabilirsiniz.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#faq3"
+                                            aria-expanded="false">
+
+                                        Petshop ürünlerini nasıl satın alabilirim?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faq3"
+                                     class="accordion-collapse collapse"
+                                     data-bs-parent="#solunaFaqAccordion">
+
+                                    <div class="accordion-body small text-secondary">
+
+                                        Müşteri hesabınızla giriş yaparak
+                                        ürünleri sepetinize ekleyebilir ve
+                                        demo sipariş oluşturabilirsiniz.
+                                        Gerçek ödeme alınmamaktadır.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="accordion-item">
+
+                                <h3 class="accordion-header">
+
+                                    <button class="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#faq4"
+                                            aria-expanded="false">
+
+                                        Siparişlerimi ve randevularımı
+                                        nereden takip edebilirim?
+
+                                    </button>
+
+                                </h3>
+
+                                <div id="faq4"
+                                     class="accordion-collapse collapse"
+                                     data-bs-parent="#solunaFaqAccordion">
+
+                                    <div class="accordion-body small text-secondary">
+
+                                        Hesabınıza giriş yaptıktan sonra
+                                        müşteri panelinizden siparişlerinizi,
+                                        randevularınızı ve sahiplendirme
+                                        başvurularınızı takip edebilirsiniz.
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const esc = SolunaDB.escapeHtml;
+
+            function emptyMessage(message) {
+
+                return `
+                    <div class="col-12">
+                        <div class="empty-state-box">
+                            ${esc(message)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 1. Ana sayfa slider
+
+            const sliders = SolunaDB.getSliders()
+                .filter(s => s.active !== false)
+                .sort((a, b) =>
+                    Number(a.order || 0) - Number(b.order || 0)
+                );
+
+            const sliderInner =
+                document.getElementById("homeSliderInner");
+
+            const indicators =
+                document.getElementById("homeSliderIndicators");
+
+            sliderInner.innerHTML = sliders.map((s, i) => {
+
+                const link = s.link || s.targetLink || "urunler.html";
+
+                return `
+
+                    <div class="carousel-item ${i === 0 ? "active" : ""}">
+
+                        <div class="row g-4 align-items-center">
+
+                            <div class="col-lg-6">
+
+                                <div class="hero-slider-content">
+
+                                    <span class="section-pretitle">
+
+                                        ${esc(s.badge || "Soluna")}
+
+                                    </span>
+
+                                    <h1 class="section-title">
+
+                                        ${esc(s.title)}
+
+                                    </h1>
+
+                                    <p class="section-desc">
+
+                                        ${esc(s.description || s.subtitle || "")}
+
+                                    </p>
+
+                                    ${s.price ? `
+
+                                        <div class="hero-price-badge mb-3">
+
+                                            <span class="hero-price-val">
+
+                                                ${SolunaDB.formatPrice(s.price)}
+
+                                            </span>
+
+                                        </div>
+
+                                    ` : ""}
+
+                                    <a href="${esc(link)}"
+                                       class="btn btn-soluna">
+
+                                        ${esc(s.buttonText || "Detayları İncele")}
+
+                                        <i class="bi bi-arrow-right"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-6">
+
+                                <a href="${esc(link)}">
+
+                                    <img src="${esc(SolunaDB.resolveAsset(s.image))}"
+                                         alt="${esc(s.title)}"
+                                         class="${String(s.image || "").indexOf("urunler/") >= 0 ? "product-slide-photo rounded-3" : "img-fluid w-100 rounded-3"}"
+                                         ${s.imageId ? `data-file-id="${esc(s.imageId)}"` : ""}>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+            indicators.innerHTML = sliders.map((s, i) => `
+
+                <button type="button"
+                        data-bs-target="#solunaMainCarousel"
+                        data-bs-slide-to="${i}"
+                        class="${i === 0 ? "active" : ""}"
+                        aria-label="Slayt ${i + 1}"
+                        ${i === 0 ? 'aria-current="true"' : ""}>
+                </button>
+
+            `).join("");
+
+            if (sliders.length === 0) {
+
+                sliderInner.innerHTML = `
+                    <div class="carousel-item active">
+                        <div class="p-5 text-center">
+                            <h1>Soluna'ya Hoş Geldiniz</h1>
+                            <p>Veteriner, petshop ve sahiplendirme hizmetleri.</p>
+                            <a href="birimler.html" class="btn btn-soluna">
+                                Hizmetlerimizi İnceleyin
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Hizmetler ve birimler
+
+            const pages = SolunaDB.getPages() || {};
+
+            if (pages.homeHeroBadge) {
+
+                document.getElementById("homeHeroBadge")
+                    .textContent = pages.homeHeroBadge;
+            }
+
+            if (pages.homeServicesTitle) {
+
+                document.getElementById("homeServicesTitle")
+                    .textContent = pages.homeServicesTitle;
+            }
+
+            if (pages.homeServicesDesc) {
+
+                document.getElementById("homeServicesDesc")
+                    .textContent = pages.homeServicesDesc;
+            }
+
+            const units = SolunaDB.getUnits()
+                .filter(u => u.active !== false)
+                .slice(0, 3);
+
+            const unitGrid =
+                document.getElementById("homeUnitsGrid");
+
+            unitGrid.innerHTML = units.map(u => {
+
+                const detailLink =
+                    `hizmet-detay.html?id=${encodeURIComponent(u.id)}`;
+
+                const features = (u.features || [])
+                    .slice(0, 3)
+                    .map(f => `
+
+                        <li>
+
+                            <i class="bi bi-check2"></i>
+
+                            ${esc(f)}
+
+                        </li>
+
+                    `).join("");
+
+                return `
+
+                    <div class="col-lg-4">
+
+                        <div class="service-feature-item">
+
+                            <div class="service-feature-header">
+
+                                <div class="service-icon-clean">
+
+                                    <i class="bi bi-heart-pulse"></i>
+
+                                </div>
+
+                                <h3 class="service-feature-title">
+
+                                    ${esc(u.name)}
+
+                                </h3>
+
+                            </div>
+
+                            <p class="service-feature-body">
+
+                                ${esc(u.shortDesc || u.description || "")}
+
+                            </p>
+
+                            <ul class="service-feature-list">
+
+                                ${features}
+
+                            </ul>
+
+                            <a href="${detailLink}"
+                               class="fw-semibold small mt-auto">
+
+                                Birimi İncele
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("") || emptyMessage("Aktif hizmet bulunamadı.");
+
+            // 3. Öne çıkan ürünler
+
+            const products = SolunaDB.getProducts()
+                .filter(p => p.active !== false)
+                .slice(0, 4);
+
+            const categories = SolunaDB.getCategories();
+
+            const prodGrid =
+                document.getElementById("homeFeaturedProducts");
+
+            prodGrid.innerHTML = products.map(p => {
+
+                const catObj = categories.find(
+                    c => c.id === p.category
+                );
+
+                const catName = catObj
+                    ? catObj.name
+                    : p.category;
+
+                const hasDiscount =
+                    p.discountPrice &&
+                    p.discountPrice < p.price;
+
+                const isFav = SolunaCart.isFavorite(p.id);
+
+                const stockBadge = p.stock <= 0
+
+                    ? `<span class="badge bg-danger-subtle text-danger">Tükendi</span>`
+
+                    : p.stock <= 5
+
+                        ? `<span class="badge bg-warning-subtle text-dark">Son ${Number(p.stock)} adet</span>`
+
+                        : `<span class="badge bg-success-subtle text-success">Stokta</span>`;
+
+                return `
+
+                    <div class="col-sm-6 col-lg-3">
+
+                        <div class="product-card">
+
+                            <div class="card-img-wrapper">
+
+                                <a href="urun-detay.html?id=${encodeURIComponent(p.id)}">
+
+                                    <img src="${esc(SolunaDB.resolveAsset(p.image))}"
+                                         alt="${esc(p.name)}"
+                                         class="product-photo"
+                                         loading="lazy">
+
+                                </a>
+
+                                ${p.badge ? `
+
+                                    <span class="card-badge bg-success text-white">
+
+                                        ${esc(p.badge)}
+
+                                    </span>
+
+                                ` : ""}
+
+                                <button type="button"
+                                        class="fav-toggle-btn ${isFav ? "active" : ""}"
+                                        data-action="favorite"
+                                        data-id="${esc(p.id)}"
+                                        aria-label="${isFav ? "Favorilerden çıkar" : "Favorilere ekle"}">
+
+                                    <i class="bi ${isFav ? "bi-heart-fill" : "bi-heart"}"></i>
+
+                                </button>
+
+                            </div>
+
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+
+                                    <small class="text-muted fw-semibold">
+
+                                        ${esc(catName)}
+
+                                    </small>
+
+                                    ${stockBadge}
+
+                                </div>
+
+                                <h4 class="h6 fw-bold mb-2">
+
+                                    <a href="urun-detay.html?id=${encodeURIComponent(p.id)}"
+                                       class="text-dark">
+
+                                        ${esc(p.name)}
+
+                                    </a>
+
+                                </h4>
+
+                                <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between gap-2">
+
+                                    <div>
+
+                                        ${hasDiscount ? `
+
+                                            <span class="price-old">
+
+                                                ${SolunaDB.formatPrice(p.price)}
+
+                                            </span>
+
+                                            <span class="price-tag fs-6">
+
+                                                ${SolunaDB.formatPrice(p.discountPrice)}
+
+                                            </span>
+
+                                        ` : `
+
+                                            <span class="price-tag fs-6">
+
+                                                ${SolunaDB.formatPrice(p.price)}
+
+                                            </span>
+
+                                        `}
+
+                                    </div>
+
+                                    <div class="d-flex gap-1">
+
+                                        <a href="urun-detay.html?id=${encodeURIComponent(p.id)}"
+                                           class="btn btn-sm btn-soluna-outline"
+                                           title="Ürün Detayı">
+
+                                            <i class="bi bi-eye"></i>
+
+                                        </a>
+
+                                        <button type="button"
+                                                class="btn btn-sm btn-soluna"
+                                                data-action="cart"
+                                                data-id="${esc(p.id)}"
+                                                ${p.stock <= 0 ? "disabled" : ""}
+                                                title="Sepete Ekle">
+
+                                            <i class="bi bi-cart-plus"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("") || emptyMessage("Henüz ürün bulunmuyor.");
+
+            // Sepet ve favori işlemleri
+
+            prodGrid.addEventListener("click", function (e) {
+
+                const btn = e.target.closest("button[data-action]");
+
+                if (!btn || btn.disabled) return;
+
+                const id = btn.dataset.id;
+
+                if (btn.dataset.action === "cart") {
+
+                    if (!SolunaAuth.requireCustomerAction(
+                        "Sepete ürün eklemek"
+                    )) return;
+
+                    SolunaCart.addToCart(id, 1);
+                }
+
+                if (btn.dataset.action === "favorite") {
+
+                    if (!SolunaAuth.requireCustomerAction(
+                        "Favorilere ürün eklemek"
+                    )) return;
+
+                    SolunaCart.toggleFavorite(id);
+
+                    const added = SolunaCart.isFavorite(id);
+
+                    btn.classList.toggle("active", added);
+
+                    const icon = btn.querySelector("i");
+
+                    if (icon) {
+
+                        icon.className = added
+                            ? "bi bi-heart-fill"
+                            : "bi bi-heart";
+                    }
+
+                    btn.setAttribute(
+                        "aria-label",
+                        added
+                            ? "Favorilerden çıkar"
+                            : "Favorilere ekle"
+                    );
+                }
+
+            });
+
+            // 4. Sahiplendirme vitrini
+
+            const animals = SolunaDB.getAnimals()
+                .filter(a => a.status !== "Sahiplendirildi")
+                .slice(0, 4);
+
+            const adoptGrid =
+                document.getElementById("homeAdoptionGrid");
+
+            adoptGrid.innerHTML = animals.map(pet => `
+
+                <div class="col-sm-6 col-lg-3">
+
+                    <div class="pet-profile-card">
+
+                        <div class="pet-photo-box">
+
+                            <img src="${esc(pet.image)}"
+                                 alt="${esc(pet.name)}"
+                                 loading="lazy">
+
+                            <span class="pet-status-chip">
+
+                                ${esc(pet.status)}
+
+                            </span>
+
+                        </div>
+
+                        <div class="pet-profile-details">
+
+                            <div class="pet-name-row">
+
+                                <h4 class="pet-name">
+
+                                    ${esc(pet.name)}
+
+                                </h4>
+
+                                <span class="pet-breed-tag">
+
+                                    ${esc(pet.breed)}
+
+                                </span>
+
+                            </div>
+
+                            <div class="pet-meta-chips">
+
+                                <span class="pet-meta-chip">
+
+                                    ${esc(pet.species)}
+
+                                </span>
+
+                                <span class="pet-meta-chip">
+
+                                    ${esc(pet.gender)}
+
+                                </span>
+
+                                <span class="pet-meta-chip">
+
+                                    ${esc(pet.age)}
+
+                                </span>
+
+                            </div>
+
+                            <p class="pet-story">
+
+                                ${esc(pet.description)}
+
+                            </p>
+
+                            <a href="hayvan-detay.html?id=${encodeURIComponent(pet.id)}"
+                               class="btn btn-soluna mt-auto w-100 btn-sm">
+
+                                <i class="bi bi-heart me-1"></i>
+
+                                İncele & Başvur
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `).join("") || emptyMessage(
+                "Şu anda yuva bekleyen hayvan ilanı bulunmuyor."
+            );
+
+            // 5. Duyurular: yeniden eskiye
+
+            const announcements = SolunaDB.getAnnouncements()
+                .filter(a => a.active !== false)
+                .sort((a, b) =>
+
+                    (Date.parse(b.publishDate) || 0) -
+                    (Date.parse(a.publishDate) || 0)
+
+                )
+                .slice(0, 5);
+
+            const annArea =
+                document.getElementById("homeAnnouncementsArea");
+
+            if (announcements.length > 0) {
+
+                const first = announcements[0];
+
+                const rest = announcements.slice(1);
+
+                annArea.innerHTML = `
+
+                    <div class="col-lg-5">
+
+                        <div class="announcement-primary-item"
+                             data-announcement-id="${esc(first.id)}"
+                             role="button"
+                             tabindex="0">
+
+                            ${first.coverImage || first.coverImageId ? `
+
+                                <img src="${esc(first.coverImage || "")}"
+                                     ${first.coverImageId ? `data-file-id="${esc(first.coverImageId)}"` : ""}
+                                     alt="${esc(first.title)}"
+                                     class="announcement-primary-img"
+                                     loading="lazy">
+
+                            ` : ""}
+
+                            <div class="announcement-primary-body">
+
+                                <div class="d-flex align-items-center gap-2 mb-2">
+
+                                    <span class="badge bg-success-subtle text-success">
+
+                                        ${esc(first.category)}
+
+                                    </span>
+
+                                    <small class="text-muted">
+
+                                        <i class="bi bi-calendar3 me-1"></i>
+
+                                        ${SolunaDB.formatDateTr(first.publishDate)}
+
+                                    </small>
+
+                                </div>
+
+                                <h3 class="h5 fw-bold mb-2">
+
+                                    ${esc(first.title)}
+
+                                </h3>
+
+                                <p class="text-secondary small mb-3 flex-grow-1">
+
+                                    ${esc(first.summary)}
+
+                                </p>
+
+                                <span class="fw-bold small text-success mt-auto">
+
+                                    Ayrıntıları Görüntüle
+
+                                    <i class="bi bi-arrow-right"></i>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-7">
+
+                        ${rest.map(item => `
+
+                            <div class="announcement-list-item"
+                                 data-announcement-id="${esc(item.id)}"
+                                 role="button"
+                                 tabindex="0">
+
+                                <div class="announcement-list-meta">
+
+                                    <span class="badge bg-light text-dark border">
+
+                                        ${esc(item.category)}
+
+                                    </span>
+
+                                    <span>
+
+                                        ${SolunaDB.formatDateTr(item.publishDate)}
+
+                                    </span>
+
+                                </div>
+
+                                <h4 class="announcement-list-title">
+
+                                    ${esc(item.title)}
+
+                                </h4>
+
+                                <p class="announcement-list-snippet">
+
+                                    ${esc(item.summary)}
+
+                                </p>
+
+                            </div>
+
+                        `).join("")}
+
+                    </div>
+
+                `;
+
+            } else {
+
+                annArea.innerHTML = emptyMessage(
+                    "Henüz yayınlanmış duyuru bulunmuyor."
+                );
+            }
+
+            // Duyuru detay penceresi
+
+            function openAnnouncement(target) {
+
+                const item = target.closest(
+                    "[data-announcement-id]"
+                );
+
+                if (!item) return;
+
+                SolunaUI.openAnnouncementModal(
+                    item.dataset.announcementId
+                );
+            }
+
+            annArea.addEventListener("click", function (e) {
+
+                openAnnouncement(e.target);
+            });
+
+            annArea.addEventListener("keydown", function (e) {
+
+                if (e.key === "Enter" || e.key === " ") {
+
+                    e.preventDefault();
+
+                    openAnnouncement(e.target);
+                }
+            });
+
+            // 6. Dinamik istatistikler
+
+            function updateHomeStats() {
+
+                const adoptedCount = SolunaDB.getAnimals()
+                    .filter(a => a.status === "Sahiplendirildi")
+                    .length;
+
+                const appointmentCount =
+                    SolunaDB.getAppointments().length;
+
+                const productCount = SolunaDB.getProducts()
+                    .filter(p => p.active !== false)
+                    .length;
+
+                const customerCount =
+                    SolunaDB.getCustomers().length;
+
+                document.getElementById("homeStatAdopted")
+                    .textContent = adoptedCount;
+
+                document.getElementById("homeStatAppointments")
+                    .textContent = appointmentCount;
+
+                document.getElementById("homeStatProducts")
+                    .textContent = productCount;
+
+                document.getElementById("homeStatCustomers")
+                    .textContent = customerCount;
+            }
+
+            updateHomeStats();
+
+            window.addEventListener("storage", updateHomeStats);
+
+            // Yüklenen dosya görsellerini gösterme
+
+            if (typeof SolunaUI.hydrateFileImages === "function") {
+
+                SolunaUI.hydrateFileImages(document);
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

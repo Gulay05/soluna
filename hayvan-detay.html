@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dostumuzun Detayları | Soluna Sahiplendirme</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+
+        <section class="py-5">
+
+            <div class="container">
+
+                <nav aria-label="breadcrumb"
+                     class="soluna-breadcrumb mb-4">
+
+                    <ol class="breadcrumb">
+
+                        <li class="breadcrumb-item">
+                            <a href="index.html">Ana Sayfa</a>
+                        </li>
+
+                        <li class="breadcrumb-item">
+                            <a href="sahiplendirme.html">Sahiplendirme</a>
+                        </li>
+
+                        <li class="breadcrumb-item active"
+                            id="animalBreadcrumb"
+                            aria-current="page">
+
+                            Hayvan Detayı
+
+                        </li>
+
+                    </ol>
+
+                </nav>
+
+                <div id="animalDetailMount"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Sahiplendirme başvuru penceresi -->
+
+    <div class="modal fade"
+         id="animalApplyModal"
+         tabindex="-1"
+         aria-labelledby="animalApplyModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header"
+                     style="background-color: var(--sol-primary); color: #fff;">
+
+                    <h5 class="modal-title h6 text-white mb-0"
+                        id="animalApplyModalLabel">
+
+                        <i class="bi bi-heart-fill me-2 text-warning"></i>
+
+                        Sahiplendirme Ön Başvurusu
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Kapat">
+                    </button>
+
+                </div>
+
+                <form id="animalApplyForm">
+
+                    <div class="modal-body p-4">
+
+                        <div class="p-2 mb-3 bg-light rounded border small">
+
+                            Seçilen Dostumuz:
+
+                            <strong id="applyTargetPetTitle"></strong>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="applyFullName"
+                                   class="form-label small fw-bold">
+
+                                Adınız Soyadınız *
+
+                            </label>
+
+                            <input type="text"
+                                   id="applyFullName"
+                                   class="form-control form-control-sm"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="applyPhone"
+                                   class="form-label small fw-bold">
+
+                                Telefon Numaranız *
+
+                            </label>
+
+                            <input type="tel"
+                                   id="applyPhone"
+                                   class="form-control form-control-sm"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="applyCity"
+                                   class="form-label small fw-bold">
+
+                                Yaşadığınız İl / İlçe *
+
+                            </label>
+
+                            <input type="text"
+                                   id="applyCity"
+                                   class="form-control form-control-sm"
+                                   placeholder="Örn: İzmit, Kocaeli"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="applyExp"
+                                   class="form-label small fw-bold">
+
+                                Evcil Hayvan Tecrübeniz
+
+                            </label>
+
+                            <select id="applyExp"
+                                    class="form-select form-select-sm">
+
+                                <option value="Evet, daha önce evcil hayvan baktım">
+
+                                    Evet, daha önce evcil hayvan baktım
+
+                                </option>
+
+                                <option value="Hayır, ilk kez sahipleneceğim">
+
+                                    Hayır, ilk kez sahipleneceğim
+
+                                </option>
+
+                                <option value="Şu anda da evimde evcil hayvanım var">
+
+                                    Şu anda da evimde evcil hayvanım var
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label for="applyNotes"
+                                   class="form-label small fw-bold">
+
+                                Yaşam Ortamınız ve Notunuz
+
+                            </label>
+
+                            <textarea id="applyNotes"
+                                      rows="3"
+                                      class="form-control form-control-sm"
+                                      placeholder="Eviniz, bahçe durumu veya eklemek istedikleriniz..."></textarea>
+
+                        </div>
+
+                        <div class="form-check small text-muted">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="applyTerms"
+                                   required>
+
+                            <label class="form-check-label"
+                                   for="applyTerms">
+
+                                Sahiplenme takip koşullarını ve ön görüşme yapılmasını kabul ediyorum.
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer bg-light">
+
+                        <button type="button"
+                                class="btn btn-outline-secondary btn-sm"
+                                data-bs-dismiss="modal">
+
+                            Vazgeç
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-soluna btn-sm">
+
+                            Başvuruyu Gönder
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+    <script src="js/sahiplendirme.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const esc = SolunaDB.escapeHtml;
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const id = params.get("id");
+
+            const animals = SolunaDB.getAnimals();
+
+            const pet = animals.find(
+                a => a.id === id
+            );
+
+            const mount = document.getElementById(
+                "animalDetailMount"
+            );
+
+            // Geçersiz hayvan ilanı kontrolü
+
+            if (!pet) {
+
+                mount.innerHTML = `
+
+                    <div class="empty-state-box">
+
+                        <h4>İlan bulunamadı</h4>
+
+                        <p class="text-muted">
+                            Aradığınız ilan kaldırılmış veya bağlantısı değişmiş olabilir.
+                        </p>
+
+                        <a href="sahiplendirme.html"
+                           class="btn btn-soluna btn-sm mt-2">
+
+                            İlanlara Dön
+
+                        </a>
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+            document.title =
+                `${pet.name} | Soluna Sahiplendirme`;
+
+            document.getElementById("animalBreadcrumb")
+                .textContent = pet.name;
+
+            const isAdopted =
+                pet.status === "Sahiplendirildi";
+
+            // Hayvan detaylarının gösterilmesi
+
+            mount.innerHTML = `
+
+                <div class="row g-5 align-items-start">
+
+                    <div class="col-lg-6">
+
+                        <div class="bg-white border rounded-3 overflow-hidden shadow-sm">
+
+                            <img src="${esc(SolunaDB.resolveAsset(pet.image))}"
+                                 alt="${esc(pet.name)}"
+                                 class="w-100 d-block"
+                                 style="height: 420px; object-fit: cover; object-position: center;">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+
+                            <span class="badge ${SolunaAdoption.getStatusBadgeClass(pet.status)} px-3 py-2">
+
+                                ${esc(pet.status)}
+
+                            </span>
+
+                            <span class="badge bg-light text-dark border">
+
+                                ${esc(pet.species)}
+
+                            </span>
+
+                        </div>
+
+                        <h1 class="h2 fw-bold mb-1">
+
+                            ${esc(pet.name)}
+
+                        </h1>
+
+                        <p class="text-muted mb-4">
+
+                            ${esc(pet.breed)} ·
+                            ${esc(pet.age)} ·
+                            ${esc(pet.gender)}
+
+                        </p>
+
+                        <div class="row g-3 mb-4">
+
+                            <div class="col-sm-6">
+
+                                <div class="p-3 bg-white border rounded-3 h-100">
+
+                                    <div class="small text-muted mb-1">
+
+                                        Sağlık Durumu
+
+                                    </div>
+
+                                    <div class="fw-semibold small text-dark">
+
+                                        ${esc(pet.healthStatus)}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6">
+
+                                <div class="p-3 bg-white border rounded-3 h-100">
+
+                                    <div class="small text-muted mb-1">
+
+                                        Aşı Durumu
+
+                                    </div>
+
+                                    <div class="fw-semibold small text-dark">
+
+                                        ${esc(pet.vaccineStatus)}
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <h2 class="h6 fw-bold mb-2">
+
+                            Karakter Özellikleri
+
+                        </h2>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+
+                            ${(Array.isArray(pet.traits)
+                                ? pet.traits
+                                : []).map(t => `
+
+                                <span class="pet-meta-chip px-3 py-1">
+
+                                    ${esc(t)}
+
+                                </span>
+
+                            `).join("")}
+
+                        </div>
+
+                        <h2 class="h6 fw-bold mb-2">
+
+                            Detaylı Açıklama
+
+                        </h2>
+
+                        <p class="text-secondary mb-4"
+                           style="line-height: 1.75;">
+
+                            ${esc(pet.description)}
+
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="button"
+                                    class="btn btn-soluna"
+                                    id="openApplyModalBtn"
+                                    ${isAdopted ? "disabled" : ""}>
+
+                                <i class="bi bi-heart-fill"></i>
+
+                                ${isAdopted
+                                    ? "Yuvasına Kavuştu"
+                                    : "Sahiplenme Başvurusu Yap"}
+
+                            </button>
+
+                            <a href="sahiplendirme.html"
+                               class="btn btn-soluna-outline">
+
+                                Tüm İlanlara Dön
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            const applyBtn = document.getElementById(
+                "openApplyModalBtn"
+            );
+
+            // Başvuru penceresini açma
+
+            applyBtn.addEventListener("click", function () {
+
+                if (!SolunaAuth.requireCustomerAction(
+                    `${pet.name} için sahiplendirme başvurusu yapmak`
+                )) {
+                    return;
+                }
+
+                const customer =
+                    SolunaAuth.getCustomerSession();
+
+                if (!customer) return;
+
+                const currentPet = SolunaDB.getAnimals().find(
+                    a => a.id === pet.id
+                );
+
+                if (
+                    !currentPet ||
+                    currentPet.status === "Sahiplendirildi"
+                ) {
+
+                    SolunaUI.showToast(
+                        "Bu ilan artık başvuruya açık değil.",
+                        "error"
+                    );
+
+                    applyBtn.disabled = true;
+
+                    return;
+                }
+
+                const alreadyApplied = SolunaDB.getAdoptions().some(a =>
+
+                    a.customerId === customer.id &&
+                    a.animalId === pet.id &&
+                    a.status !== "Reddedildi"
+
+                );
+
+                if (alreadyApplied) {
+
+                    SolunaUI.showToast(
+                        "Bu dostumuz için zaten bir başvurunuz bulunmaktadır.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                document.getElementById("applyTargetPetTitle")
+                    .textContent =
+                    `${pet.name} (${pet.species} - ${pet.breed})`;
+
+                document.getElementById("applyFullName")
+                    .value =
+                    `${customer.firstName || ""} ${customer.lastName || ""}`.trim();
+
+                document.getElementById("applyPhone")
+                    .value = customer.phone || "";
+
+                bootstrap.Modal.getOrCreateInstance(
+
+                    document.getElementById("animalApplyModal")
+
+                ).show();
+            });
+
+            // Sahiplendirme başvurusunu gönderme
+
+            document.getElementById("animalApplyForm")
+                .addEventListener("submit", function (e) {
+
+                    e.preventDefault();
+
+                    const applicantName =
+                        document.getElementById("applyFullName")
+                            .value.trim();
+
+                    const phone =
+                        document.getElementById("applyPhone")
+                            .value.trim();
+
+                    const city =
+                        document.getElementById("applyCity")
+                            .value.trim();
+
+                    const experience =
+                        document.getElementById("applyExp").value;
+
+                    const notes =
+                        document.getElementById("applyNotes")
+                            .value.trim();
+
+                    const terms =
+                        document.getElementById("applyTerms").checked;
+
+                    if (!applicantName || !phone || !city) {
+
+                        SolunaUI.showToast(
+                            "Lütfen zorunlu alanları doldurunuz.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+                    if (phone.replace(/\D/g, "").length < 10) {
+
+                        SolunaUI.showToast(
+                            "Lütfen geçerli bir telefon numarası giriniz.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+                    if (!terms) {
+
+                        SolunaUI.showToast(
+                            "Sahiplendirme koşullarını kabul etmelisiniz.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+                    const res = SolunaAdoption.submitApplication({
+
+                        animalId: pet.id,
+
+                        applicantName,
+
+                        phone,
+
+                        city,
+
+                        experience,
+
+                        notes
+
+                    });
+
+                    if (!res.ok) {
+
+                        SolunaUI.showToast(
+                            res.message,
+                            "error"
+                        );
+
+                        return;
+                    }
+
+                    bootstrap.Modal.getOrCreateInstance(
+
+                        document.getElementById("animalApplyModal")
+
+                    ).hide();
+
+                    this.reset();
+
+                    applyBtn.disabled = true;
+
+                    applyBtn.innerHTML = `
+
+                        <i class="bi bi-check-circle"></i>
+
+                        Başvurunuz Alındı
+
+                    `;
+
+                    SolunaUI.showToast(
+
+                        `${pet.name} için sahiplendirme başvurunuz alındı! Hesabım sayfasından takip edebilirsiniz.`
+
+                    );
+                });
+
+        });
+
+    </script>
+
+</body>
+</html>

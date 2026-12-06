@@ -1,0 +1,25 @@
+# İşletim sistemi
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editör ve yerel ayarlar
+.vscode/
+.idea/
+*.swp
+*~
+
+# Gizli bilgiler ve ortam dosyaları
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Geçici ve yedek dosyalar
+*.log
+*.tmp
+*.bak
+~$*

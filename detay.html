@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yönlendiriliyor | Soluna</title>
+</head>
+<body>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get("id") || "";
+            const productIds = ["premium-kedi-mamasi", "royal-canin-kopek"];
+            if (productIds.includes(id)) {
+                window.location.replace("urun-detay.html?id=" + encodeURIComponent(id));
+            } else {
+                window.location.replace("hizmet-detay.html" + window.location.search);
+            }
+        })();
+    </script>
+</body>
+</html>

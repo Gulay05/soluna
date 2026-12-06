@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyuru Yönetimi | Soluna Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+            <div class="row g-4">
+                <!-- Sol: Duyuru Ekle / Düzenle -->
+                <div class="col-lg-5">
+                    <div class="admin-panel-card">
+                        <h2 class="h6 fw-bold mb-3" id="annFormHeading">Yeni Duyuru / Kampanya Ekle</h2>
+                        <form id="adminAnnouncementForm">
+                            <input type="hidden" id="annId">
+
+                            <div class="mb-2">
+                                <label for="annTitle" class="form-label small fw-bold">Duyuru Başlığı *</label>
+                                <input type="text" id="annTitle" class="form-control form-control-sm" required>
+                            </div>
+
+                            <div class="row g-2 mb-2">
+                                <div class="col-md-6">
+                                    <label for="annCategory" class="form-label small fw-bold">Kategori *</label>
+                                    <select id="annCategory" class="form-select form-select-sm" required>
+                                        <option value="Klinik Kampanyası">Klinik Kampanyası</option>
+                                        <option value="Petshop Fırsatı">Petshop Fırsatı</option>
+                                        <option value="Sahiplendirme">Sahiplendirme</option>
+                                        <option value="Toplum Sağlığı">Toplum Sağlığı</option>
+                                        <option value="Bakım & Kuaför">Bakım & Kuaför</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="annDate" class="form-label small fw-bold">Yayın Tarihi *</label>
+                                    <input type="date" id="annDate" class="form-control form-control-sm" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label for="annSummary" class="form-label small fw-bold">Kısa Açıklama *</label>
+                                <textarea id="annSummary" rows="2" class="form-control form-control-sm" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="annContent" class="form-label small fw-bold">Detaylı İçerik *</label>
+                                <textarea id="annContent" rows="4" class="form-control form-control-sm" required></textarea>
+                            </div>
+
+                            <!-- Kapak Görseli -->
+                            <div class="p-3 bg-light rounded border mb-3">
+                                <div class="small fw-bold mb-2"><i class="bi bi-image me-1"></i>Kapak Görseli</div>
+                                <div class="mb-2">
+                                    <label for="annCoverUrl" class="form-label small text-muted mb-1">Görsel URL</label>
+                                    <input type="url" id="annCoverUrl" class="form-control form-control-sm" placeholder="https://...">
+                                </div>
+                                <div>
+                                    <label for="annCoverFile" class="form-label small text-muted mb-1">veya Bilgisayardan Kapak Görseli Yükle (.jpg, .png, .webp)</label>
+                                    <input type="file" id="annCoverFile" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp,image/*">
+                                    <div id="annCoverPreview" class="mt-2 small text-muted"></div>
+                                </div>
+                            </div>
+
+                            <!-- Ek Dosyalar (IndexedDB) -->
+                            <div class="p-3 bg-light rounded border mb-3">
+                                <div class="small fw-bold mb-2"><i class="bi bi-paperclip me-1"></i>Ek Dosyalar (IndexedDB'de Saklanır)</div>
+
+                                <div class="mb-2">
+                                    <label for="annPdfFile" class="form-label small text-muted mb-1"><i class="bi bi-file-earmark-pdf text-danger me-1"></i>PDF Dosyası (.pdf)</label>
+                                    <input type="file" id="annPdfFile" class="form-control form-control-sm" accept=".pdf,application/pdf">
+                                    <div id="annPdfInfo" class="small text-muted mt-1"></div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label for="annWordFile" class="form-label small text-muted mb-1"><i class="bi bi-file-earmark-word text-primary me-1"></i>Word Dosyası (.doc, .docx)</label>
+                                    <input type="file" id="annWordFile" class="form-control form-control-sm" accept=".doc,.docx">
+                                    <div id="annWordInfo" class="small text-muted mt-1"></div>
+                                </div>
+
+                                <div>
+                                    <label for="annExtraImages" class="form-label small text-muted mb-1"><i class="bi bi-images text-success me-1"></i>Ek Resimler (Çoklu Seçim)</label>
+                                    <input type="file" id="annExtraImages" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.webp,image/*" multiple>
+                                    <div id="annExtraImagesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="annActive" checked>
+                                <label class="form-check-label small fw-semibold" for="annActive">Duyuru Yayında (Aktif)</label>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-soluna btn-sm flex-grow-1">
+                                    <i class="bi bi-check2-circle"></i> Duyuruyu Kaydet
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="annResetBtn">Vazgeç</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sağ: Duyurular Listesi -->
+                <div class="col-lg-7">
+                    <div class="admin-panel-card">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h2 class="h6 fw-bold mb-0">Kayıtlı Duyurular</h2>
+                            <span class="badge bg-secondary" id="annCountBadge">0 Kayıt</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle small mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Başlık</th>
+                                        <th>Kategori</th>
+                                        <th>Tarih</th>
+                                        <th>Ekler</th>
+                                        <th>Durum</th>
+                                        <th>İşlem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="annTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="adminFooterMount"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!SolunaAdminUI.initAdminShell("Duyuru Yönetimi")) return;
+            const esc = SolunaDB.escapeHtml;
+
+            const today = new Date().toISOString().split("T")[0];
+            document.getElementById("annDate").value = today;
+
+            const pdfInput = document.getElementById("annPdfFile");
+            const wordInput = document.getElementById("annWordFile");
+            const coverInput = document.getElementById("annCoverFile");
+            const extraInput = document.getElementById("annExtraImages");
+
+            // Dosya türü kontrolleri ve önizlemeler
+            pdfInput.addEventListener("change", function () {
+                const file = this.files[0];
+                const info = document.getElementById("annPdfInfo");
+                if (!file) { info.innerHTML = ""; return; }
+                if (!file.name.toLowerCase().endsWith(".pdf")) {
+                    SolunaAdminUI.showToast("Yalnızca .pdf uzantılı dosya yükleyebilirsiniz.", "error");
+                    this.value = "";
+                    info.innerHTML = "";
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                info.innerHTML = `<span class="text-success"><i class="bi bi-check-circle me-1"></i>${esc(file.name)} (${SolunaFiles.formatSize(file.size)})</span> · <a href="${url}" target="_blank" class="text-decoration-underline">Önizle</a>`;
+            });
+
+            wordInput.addEventListener("change", function () {
+                const file = this.files[0];
+                const info = document.getElementById("annWordInfo");
+                if (!file) { info.innerHTML = ""; return; }
+                const lower = file.name.toLowerCase();
+                if (!lower.endsWith(".doc") && !lower.endsWith(".docx")) {
+                    SolunaAdminUI.showToast("Yalnızca .doc veya .docx Word dosyası yükleyebilirsiniz.", "error");
+                    this.value = "";
+                    info.innerHTML = "";
+                    return;
+                }
+                info.innerHTML = `<span class="text-success"><i class="bi bi-check-circle me-1"></i>${esc(file.name)} (${SolunaFiles.formatSize(file.size)})</span>`;
+            });
+
+            coverInput.addEventListener("change", function () {
+                const file = this.files[0];
+                const box = document.getElementById("annCoverPreview");
+                if (!file) { box.innerHTML = ""; return; }
+                if (!file.type.startsWith("image/")) {
+                    SolunaAdminUI.showToast("Lütfen geçerli bir görsel dosyası seçiniz.", "error");
+                    this.value = "";
+                    box.innerHTML = "";
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                box.innerHTML = `<div class="d-flex align-items-center gap-2"><img src="${url}" class="admin-thumb" alt="Kapak önizleme"><span>${esc(file.name)}</span></div>`;
+            });
+
+            extraInput.addEventListener("change", function () {
+                const box = document.getElementById("annExtraImagesPreview");
+                box.innerHTML = "";
+                const files = Array.from(this.files || []);
+                for (const file of files) {
+                    if (!file.type.startsWith("image/")) {
+                        SolunaAdminUI.showToast("Ek resimler yalnızca görsel dosyası olmalıdır.", "error");
+                        this.value = "";
+                        box.innerHTML = "";
+                        return;
+                    }
+                    const url = URL.createObjectURL(file);
+                    const thumb = document.createElement("div");
+                    thumb.className = "text-center";
+                    thumb.innerHTML = `<img src="${url}" class="admin-thumb d-block mb-1" alt="${esc(file.name)}"><small class="text-muted d-block" style="max-width:65px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(file.name)}</small>`;
+                    box.appendChild(thumb);
+                }
+            });
+
+            function renderTable() {
+                const list = SolunaDB.getAnnouncements();
+                document.getElementById("annCountBadge").textContent = `${list.length} Kayıt`;
+                const tbody = document.getElementById("annTableBody");
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Kayıtlı duyuru bulunmuyor.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = list.map(item => {
+                    const attachIcons = [
+                        item.pdfFileId ? `<i class="bi bi-file-earmark-pdf-fill text-danger" title="PDF Ekli"></i>` : "",
+                        item.wordFileId ? `<i class="bi bi-file-earmark-word-fill text-primary" title="Word Ekli"></i>` : "",
+                        (item.extraImageIds && item.extraImageIds.length) ? `<i class="bi bi-images text-success" title="${item.extraImageIds.length} Ek Görsel"></i>` : ""
+                    ].filter(Boolean).join(" ") || `<span class="text-muted">-</span>`;
+
+                    return `
+                        <tr>
+                            <td><strong>${esc(item.title)}</strong></td>
+                            <td><span class="badge bg-light text-dark border">${esc(item.category)}</span></td>
+                            <td>${SolunaDB.formatDateTr(item.publishDate)}</td>
+                            <td>${attachIcons}</td>
+                            <td>
+                                <button type="button" class="btn btn-sm ${item.active !== false ? "btn-success" : "btn-outline-secondary"}" onclick="toggleAnn('${esc(item.id)}')">
+                                    ${item.active !== false ? "Yayında" : "Yayından Kaldırıldı"}
+                                </button>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" onclick="editAnn('${esc(item.id)}')"><i class="bi bi-pencil"></i></button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteAnn('${esc(item.id)}')"><i class="bi bi-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function resetForm() {
+                document.getElementById("adminAnnouncementForm").reset();
+                document.getElementById("annId").value = "";
+                document.getElementById("annDate").value = today;
+                document.getElementById("annActive").checked = true;
+                document.getElementById("annFormHeading").textContent = "Yeni Duyuru / Kampanya Ekle";
+                document.getElementById("annResetBtn").classList.add("d-none");
+                document.getElementById("annPdfInfo").innerHTML = "";
+                document.getElementById("annWordInfo").innerHTML = "";
+                document.getElementById("annCoverPreview").innerHTML = "";
+                document.getElementById("annExtraImagesPreview").innerHTML = "";
+            }
+
+            document.getElementById("annResetBtn").addEventListener("click", resetForm);
+
+            window.editAnn = function (id) {
+                const a = SolunaDB.getAnnouncements().find(i => i.id === id);
+                if (!a) return;
+                document.getElementById("annFormHeading").textContent = "Duyuruyu Düzenle";
+                document.getElementById("annId").value = a.id;
+                document.getElementById("annTitle").value = a.title;
+                document.getElementById("annCategory").value = a.category;
+                document.getElementById("annDate").value = a.publishDate;
+                document.getElementById("annSummary").value = a.summary;
+                document.getElementById("annContent").value = a.content;
+                document.getElementById("annCoverUrl").value = a.coverImage || "";
+                document.getElementById("annActive").checked = a.active !== false;
+                document.getElementById("annResetBtn").classList.remove("d-none");
+            };
+
+            window.toggleAnn = function (id) {
+                const list = SolunaDB.getAnnouncements();
+                const a = list.find(i => i.id === id);
+                if (!a) return;
+                a.active = a.active === false;
+                SolunaDB.saveAnnouncements(list);
+                renderTable();
+                SolunaAdminUI.showToast(a.active ? "Duyuru yayınlandı." : "Duyuru yayından kaldırıldı.");
+            };
+
+            window.deleteAnn = function (id) {
+                SolunaAdminUI.confirmDelete("Bu duyuruyu silmek istiyor musunuz?", () => {
+                    const list = SolunaDB.getAnnouncements().filter(i => i.id !== id);
+                    SolunaDB.saveAnnouncements(list);
+                    renderTable();
+                    SolunaAdminUI.showToast("Duyuru silindi.");
+                });
+            };
+
+            document.getElementById("adminAnnouncementForm").addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const id = document.getElementById("annId").value;
+                const list = SolunaDB.getAnnouncements();
+                const existing = id ? list.find(i => i.id === id) : null;
+
+                let coverImageId = existing ? existing.coverImageId : null;
+                let pdfFileId = existing ? existing.pdfFileId : null;
+                let wordFileId = existing ? existing.wordFileId : null;
+                let extraImageIds = existing ? (existing.extraImageIds || []) : [];
+
+                try {
+                    if (coverInput.files[0]) {
+                        const savedCover = await SolunaFiles.saveFile(coverInput.files[0]);
+                        coverImageId = savedCover.id;
+                    }
+                    if (pdfInput.files[0]) {
+                        const savedPdf = await SolunaFiles.saveFile(pdfInput.files[0]);
+                        pdfFileId = savedPdf.id;
+                    }
+                    if (wordInput.files[0]) {
+                        const savedWord = await SolunaFiles.saveFile(wordInput.files[0]);
+                        wordFileId = savedWord.id;
+                    }
+                    if (extraInput.files.length > 0) {
+                        const uploadedIds = [];
+                        for (const f of extraInput.files) {
+                            const rec = await SolunaFiles.saveFile(f);
+                            uploadedIds.push(rec.id);
+                        }
+                        extraImageIds = uploadedIds;
+                    }
+                } catch (err) {
+                    SolunaAdminUI.showToast("Dosya kaydedilirken hata oluştu: " + err.message, "error");
+                    return;
+                }
+
+                const payload = {
+                    id: id || SolunaDB.generateId("duyuru"),
+                    title: document.getElementById("annTitle").value.trim(),
+                    category: document.getElementById("annCategory").value,
+                    publishDate: document.getElementById("annDate").value,
+                    summary: document.getElementById("annSummary").value.trim(),
+                    content: document.getElementById("annContent").value.trim(),
+                    coverImage: document.getElementById("annCoverUrl").value.trim() || (existing ? existing.coverImage : "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=800"),
+                    coverImageId,
+                    pdfFileId,
+                    wordFileId,
+                    extraImageIds,
+                    active: document.getElementById("annActive").checked
+                };
+
+                if (id) {
+                    const idx = list.findIndex(i => i.id === id);
+                    if (idx !== -1) list[idx] = payload;
+                } else {
+                    list.unshift(payload);
+                }
+
+                SolunaDB.saveAnnouncements(list);
+                resetForm();
+                renderTable();
+                SolunaAdminUI.showToast(id ? "Duyuru güncellendi." : "Yeni duyuru yayınlandı!");
+            });
+
+            renderTable();
+        });
+    </script>
+</body>
+</html>

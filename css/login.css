@@ -1,0 +1,57 @@
+/* ==========================================================
+   SOLUNA - GİRİŞ VE KAYIT SAYFALARI STİLLERİ
+   ========================================================== */
+
+.auth-page-wrapper {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+    padding: 44px 0;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border: 1px solid var(--sol-border);
+    border-radius: var(--sol-radius-lg);
+    box-shadow: var(--sol-shadow-card);
+    overflow: hidden;
+}
+
+.auth-side-panel {
+    background-color: var(--sol-primary);
+    color: #ffffff;
+    padding: 40px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.auth-side-panel.admin-side {
+    background-color: #16241a;
+}
+
+.auth-side-panel h2 {
+    color: #ffffff;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.auth-form-panel {
+    padding: 36px 34px;
+}
+
+.auth-demo-box {
+    background-color: var(--sol-primary-soft);
+    border: 1px solid #d5e2d7;
+    border-radius: var(--sol-radius-sm);
+    padding: 12px 14px;
+    font-size: 13px;
+}
+
+@media (max-width: 767px) {
+    .auth-form-panel,
+    .auth-side-panel {
+        padding: 24px 20px;
+    }
+}

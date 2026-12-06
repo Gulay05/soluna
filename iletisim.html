@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim ve Şikâyet / Öneri | Soluna</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+        <section class="page-title-band">
+            <div class="container">
+                <nav aria-label="breadcrumb" class="soluna-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">İletişim</li>
+                    </ol>
+                </nav>
+                <span class="section-pretitle">Bize Ulaşın</span>
+                <h1>İletişim, Konum ve Geri Bildirim</h1>
+                <p id="contactIntroEl">Muayene randevusu, ürün danışmanlığı, şikâyet ve önerileriniz için bize ulaşabilirsiniz.</p>
+            </div>
+        </section>
+
+        <section class="pb-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- İletişim Bilgileri -->
+                    <div class="col-lg-5">
+                        <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+                            <h2 class="h5 fw-bold mb-3">İletişim Bilgilerimiz</h2>
+
+                            <div class="d-flex align-items-start gap-3 mb-3">
+                                <div class="service-icon-clean"><i class="bi bi-geo-alt"></i></div>
+                                <div>
+                                    <div class="fw-bold small text-dark">Adres</div>
+                                    <div class="small text-secondary" id="contactAddressEl"></div>
+                                    <span class="badge bg-light text-muted border mt-1" id="contactDemoNoteEl">Örnek proje adresi (Admin panelinden güncellenebilir)</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3 mb-3">
+                                <div class="service-icon-clean"><i class="bi bi-telephone"></i></div>
+                                <div>
+                                    <div class="fw-bold small text-dark">Telefon</div>
+                                    <div class="small text-secondary" id="contactPhoneEl"></div>
+                                    <div class="small text-secondary" id="contactEmergencyEl"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3 mb-3">
+                                <div class="service-icon-clean"><i class="bi bi-envelope"></i></div>
+                                <div>
+                                    <div class="fw-bold small text-dark">E-Posta</div>
+                                    <div class="small text-secondary" id="contactEmailEl"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="service-icon-clean"><i class="bi bi-clock"></i></div>
+                                <div>
+                                    <div class="fw-bold small text-dark">Çalışma Saatleri</div>
+                                    <div class="small text-secondary" id="contactHoursEl"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-3 border shadow-sm">
+                            <h3 class="h6 fw-bold mb-2">Sosyal Medya Hesaplarımız</h3>
+                            <p class="small text-muted mb-3">Duyurularımız ve yuvalanmayı bekleyen dostlarımız için bizi takip edin.</p>
+                            <div class="d-flex flex-wrap gap-2" id="contactSocialLinks"></div>
+                        </div>
+                    </div>
+
+                    <!-- Şikâyet ve Öneri Formu -->
+                    <div class="col-lg-7">
+                        <div class="bg-white p-4 p-md-5 rounded-3 border shadow-sm">
+                            <h2 class="h4 fw-bold mb-2">Şikâyet ve Öneri Formu</h2>
+                            <p class="small text-muted mb-4">Görüş, talep, şikâyet ve önerilerinizi iletebilirsiniz. Gönderilen mesajlar doğrudan yönetim paneline kaydedilir.</p>
+
+                            <form id="contactMessageForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="msgFullName" class="form-label small fw-bold">Ad Soyad *</label>
+                                        <input type="text" id="msgFullName" class="form-control" placeholder="Adınız Soyadınız" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="msgEmail" class="form-label small fw-bold">E-Posta *</label>
+                                        <input type="email" id="msgEmail" class="form-control" placeholder="ornek@email.com" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="msgPhone" class="form-label small fw-bold">Telefon</label>
+                                        <input type="tel" id="msgPhone" class="form-control" placeholder="05XX XXX XX XX">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="msgType" class="form-label small fw-bold">Mesaj Türü *</label>
+                                        <select id="msgType" class="form-select" required>
+                                            <option value="Öneri & Tavsiye">Öneri & Tavsiye</option>
+                                            <option value="Şikâyet">Şikâyet</option>
+                                            <option value="Randevu / Klinik Bilgi">Randevu / Klinik Bilgi</option>
+                                            <option value="Sahiplendirme Sorusu">Sahiplendirme Sorusu</option>
+                                            <option value="Diğer">Diğer</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="msgSubject" class="form-label small fw-bold">Başlık *</label>
+                                        <input type="text" id="msgSubject" class="form-control" placeholder="Mesajınızın konusu" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="msgContent" class="form-label small fw-bold">Mesaj İçeriği *</label>
+                                        <textarea id="msgContent" rows="4" class="form-control" placeholder="Detayları yazınız..." required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-soluna w-100 py-2">
+                                            <i class="bi bi-send"></i> Mesajı Gönder
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div id="contactSuccessAlert" class="alert alert-success mt-4 d-none mb-0">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                <strong>Mesajınız başarıyla iletildi!</strong> Yönetim ekibimiz en kısa sürede inceleyecektir.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps -->
+                <div class="mt-5">
+                    <h2 class="h4 fw-bold mb-3">Haritada Konumumuz</h2>
+                    <div class="rounded-3 overflow-hidden border shadow-sm" style="height: 360px;">
+                        <iframe id="contactMapFrame" title="Soluna Konum Haritası" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const esc = SolunaDB.escapeHtml;
+            const settings = SolunaDB.getSettings();
+            const pages = SolunaDB.getPages();
+
+            document.getElementById("contactIntroEl").textContent = pages.contactIntro || "";
+            document.getElementById("contactAddressEl").textContent = settings.address;
+            document.getElementById("contactPhoneEl").textContent = "Genel Hat: " + settings.phone;
+            document.getElementById("contactEmergencyEl").textContent = "Acil Hat: " + settings.emergencyPhone;
+            document.getElementById("contactEmailEl").textContent = settings.email;
+            document.getElementById("contactHoursEl").textContent = settings.hours;
+            document.getElementById("contactMapFrame").src = settings.mapsEmbedUrl;
+
+            document.getElementById("contactSocialLinks").innerHTML = `
+                <a href="${esc(settings.instagram)}" target="_blank" rel="noopener" class="btn btn-sm btn-soluna-outline"><i class="bi bi-instagram"></i> Instagram</a>
+                <a href="${esc(settings.facebook)}" target="_blank" rel="noopener" class="btn btn-sm btn-soluna-outline"><i class="bi bi-facebook"></i> Facebook</a>
+                <a href="${esc(settings.twitter)}" target="_blank" rel="noopener" class="btn btn-sm btn-soluna-outline"><i class="bi bi-twitter-x"></i> X</a>
+                <a href="${esc(settings.youtube)}" target="_blank" rel="noopener" class="btn btn-sm btn-soluna-outline"><i class="bi bi-youtube"></i> YouTube</a>
+            `;
+
+            const form = document.getElementById("contactMessageForm");
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("msgFullName").value.trim();
+                const email = document.getElementById("msgEmail").value.trim();
+                const phone = document.getElementById("msgPhone").value.trim();
+                const type = document.getElementById("msgType").value;
+                const subject = document.getElementById("msgSubject").value.trim();
+                const message = document.getElementById("msgContent").value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    SolunaUI.showToast("Lütfen zorunlu alanları eksiksiz doldurunuz.", "error");
+                    return;
+                }
+
+                const list = SolunaDB.getMessages();
+                list.unshift({
+                    id: SolunaDB.generateId("msg"),
+                    name,
+                    email,
+                    phone,
+                    type,
+                    subject,
+                    message,
+                    isRead: false,
+                    status: "Yeni",
+                    createdAt: new Date().toISOString()
+                });
+                SolunaDB.saveMessages(list);
+
+                form.reset();
+                document.getElementById("contactSuccessAlert").classList.remove("d-none");
+                SolunaUI.showToast("Mesajınız başarıyla kaydedildi.");
+            });
+        });
+    </script>
+</body>
+</html>

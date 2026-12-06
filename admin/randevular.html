@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randevu Yönetimi | Soluna Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+            <div class="admin-panel-card">
+                <div class="row g-2 align-items-center mb-4">
+                    <div class="col-md-4">
+                        <input type="text" id="apptSearchCustomer" class="form-control form-control-sm" placeholder="Müşteri veya hayvan adı ara...">
+                    </div>
+                    <div class="col-md-3">
+                        <input type="date" id="apptFilterDate" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-md-3">
+                        <select id="apptFilterStatus" class="form-select form-select-sm">
+                            <option value="all">Tüm Durumlar</option>
+                            <option value="Onay bekliyor">Onay bekliyor</option>
+                            <option value="Onaylandı">Onaylandı</option>
+                            <option value="Reddedildi">Reddedildi</option>
+                            <option value="Tamamlandı">Tamamlandı</option>
+                            <option value="İptal edildi">İptal edildi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm w-100" id="apptResetFilterBtn">Temizle</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No</th>
+                                <th>Müşteri</th>
+                                <th>Evcil Hayvan</th>
+                                <th>Hizmet & Personel</th>
+                                <th>Tarih & Saat</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminApptsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="adminFooterMount"></div>
+    </div>
+
+    <!-- Randevu Detay Modalı -->
+    <div class="modal fade" id="apptDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title h6 fw-bold mb-0">Randevu Detayları</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body p-4 small" id="apptDetailBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/randevu.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!SolunaAdminUI.initAdminShell("Randevu Yönetimi")) return;
+            const esc = SolunaDB.escapeHtml;
+
+            const searchEl = document.getElementById("apptSearchCustomer");
+            const dateEl = document.getElementById("apptFilterDate");
+            const statusEl = document.getElementById("apptFilterStatus");
+            const tbody = document.getElementById("adminApptsTbody");
+
+            function render() {
+                const q = (searchEl.value || "").trim().toLowerCase();
+                const d = dateEl.value;
+                const st = statusEl.value;
+
+                let list = SolunaDB.getAppointments();
+                if (q) list = list.filter(a => a.customerName.toLowerCase().includes(q) || a.petName.toLowerCase().includes(q));
+                if (d) list = list.filter(a => a.date === d);
+                if (st !== "all") list = list.filter(a => a.status === st);
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Eşleşen randevu bulunamadı.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = list.map(a => `
+                    <tr>
+                        <td><strong>#${esc(a.id)}</strong></td>
+                        <td>
+                            <strong>${esc(a.customerName)}</strong>
+                            <div class="text-muted" style="font-size: 11.5px;">${esc(a.phone)}</div>
+                        </td>
+                        <td>
+                            <strong>${esc(a.petName)}</strong>
+                            <div class="text-muted" style="font-size: 11.5px;">${esc(a.petSpecies)} · ${esc(a.petAge)}</div>
+                        </td>
+                        <td>
+                            <div>${esc(a.serviceName)}</div>
+                            <div class="text-muted" style="font-size: 11.5px;">${esc(a.staffName)}</div>
+                        </td>
+                        <td>${SolunaDB.formatDateTr(a.date)}<br><strong>${esc(a.time)}</strong></td>
+                        <td><span class="badge ${SolunaAppointments.getStatusBadgeClass(a.status)}">${esc(a.status)}</span></td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-1">
+                                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="viewAppt('${esc(a.id)}')" title="Detay"><i class="bi bi-eye"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-success" onclick="setApptStatus('${esc(a.id)}', 'Onaylandı')" title="Onayla"><i class="bi bi-check-lg"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-primary" onclick="setApptStatus('${esc(a.id)}', 'Tamamlandı')" title="Tamamlandı"><i class="bi bi-check2-all"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" onclick="setApptStatus('${esc(a.id)}', 'Reddedildi')" title="Reddet"><i class="bi bi-x-lg"></i></button>
+                                <button type="button" class="btn btn-sm btn-outline-dark" onclick="setApptStatus('${esc(a.id)}', 'İptal edildi')" title="İptal Et"><i class="bi bi-slash-circle"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            window.setApptStatus = function (id, newStatus) {
+                const list = SolunaDB.getAppointments();
+                const target = list.find(a => a.id === id);
+                if (!target) return;
+                target.status = newStatus;
+                SolunaDB.saveAppointments(list);
+                render();
+                SolunaAdminUI.showToast(`Randevu durumu "${newStatus}" olarak güncellendi.`);
+            };
+
+            window.viewAppt = function (id) {
+                const a = SolunaDB.getAppointments().find(i => i.id === id);
+                if (!a) return;
+                document.getElementById("apptDetailBody").innerHTML = `
+                    <div class="mb-2"><strong>Randevu No:</strong> #${esc(a.id)}</div>
+                    <div class="mb-2"><strong>Müşteri:</strong> ${esc(a.customerName)} (${esc(a.phone)})</div>
+                    <div class="mb-2"><strong>Evcil Hayvan:</strong> ${esc(a.petName)} · ${esc(a.petSpecies)} (${esc(a.petAge)})</div>
+                    <div class="mb-2"><strong>Hizmet:</strong> ${esc(a.serviceName)}</div>
+                    <div class="mb-2"><strong>Personel:</strong> ${esc(a.staffName)}</div>
+                    <div class="mb-2"><strong>Tarih & Saat:</strong> ${SolunaDB.formatDateTr(a.date)} - ${esc(a.time)}</div>
+                    <div class="mb-2"><strong>Durum:</strong> <span class="badge ${SolunaAppointments.getStatusBadgeClass(a.status)}">${esc(a.status)}</span></div>
+                    <div class="p-2 bg-light rounded border mt-3"><strong>Not / Açıklama:</strong><br>${esc(a.notes || "Ek not belirtilmedi.")}</div>
+                `;
+                bootstrap.Modal.getOrCreateInstance(document.getElementById("apptDetailModal")).show();
+            };
+
+            document.getElementById("apptResetFilterBtn").addEventListener("click", () => {
+                searchEl.value = "";
+                dateEl.value = "";
+                statusEl.value = "all";
+                render();
+            });
+
+            searchEl.addEventListener("input", render);
+            dateEl.addEventListener("change", render);
+            statusEl.addEventListener("change", render);
+            render();
+        });
+    </script>
+</body>
+</html>

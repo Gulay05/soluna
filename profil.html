@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesabım & Profilim | Soluna</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+        <section class="page-title-band">
+            <div class="container">
+                <nav aria-label="breadcrumb" class="soluna-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Hesabım</li>
+                    </ol>
+                </nav>
+                <h1 id="profileWelcomeHeading">Hesabım</h1>
+                <p>Kişisel bilgilerinizi, adreslerinizi, şifrenizi ve sahiplendirme başvurularınızı yönetin.</p>
+            </div>
+        </section>
+
+        <section class="pb-5">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Sol Hesap Menüsü -->
+                    <div class="col-lg-3">
+                        <div class="bg-white p-3 rounded-3 border shadow-sm">
+                            <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
+                                <div class="service-icon-clean rounded-circle"><i class="bi bi-person-fill"></i></div>
+                                <div>
+                                    <div class="fw-bold text-dark" id="sidebarCustomerName">Müşteri</div>
+                                    <small class="text-muted" id="sidebarCustomerEmail"></small>
+                                </div>
+                            </div>
+                            <nav class="nav flex-column" aria-label="Hesap Menüsü">
+                                <a class="portal-nav-item active" href="profil.html"><i class="bi bi-person-vcard"></i> Kişisel Bilgilerim</a>
+                                <a class="portal-nav-item" href="siparislerim.html"><i class="bi bi-bag-check"></i> Siparişlerim</a>
+                                <a class="portal-nav-item" href="randevularim.html"><i class="bi bi-calendar2-check"></i> Randevularım</a>
+                                <a class="portal-nav-item" href="favoriler.html"><i class="bi bi-heart"></i> Favorilerim</a>
+                                <a class="portal-nav-item" href="randevu.html"><i class="bi bi-plus-circle"></i> Yeni Randevu Al</a>
+                                <button type="button" class="portal-nav-item text-danger border-0 bg-transparent text-start w-100 mt-2" onclick="SolunaAuth.logoutCustomer()">
+                                    <i class="bi bi-box-arrow-right"></i> Çıkış Yap
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- Sağ İçerik -->
+                    <div class="col-lg-9">
+                        <!-- Özet Kartlar -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white p-3 rounded-3 border text-center">
+                                    <div class="fs-4 fw-bold text-success" id="profOrderCount">0</div>
+                                    <div class="small text-muted">Siparişlerim</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white p-3 rounded-3 border text-center">
+                                    <div class="fs-4 fw-bold text-primary" id="profApptCount">0</div>
+                                    <div class="small text-muted">Randevularım</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white p-3 rounded-3 border text-center">
+                                    <div class="fs-4 fw-bold text-danger" id="profFavCount">0</div>
+                                    <div class="small text-muted">Favorilerim</div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="bg-white p-3 rounded-3 border text-center">
+                                    <div class="fs-4 fw-bold text-warning" id="profAdoptCount">0</div>
+                                    <div class="small text-muted">Sahiplendirme</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profil Düzenleme -->
+                        <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+                            <h2 class="h5 fw-bold mb-3">Kişisel Bilgilerim & Profil Düzenleme</h2>
+                            <form id="profileEditForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="profFirstName" class="form-label small fw-bold">Ad *</label>
+                                        <input type="text" id="profFirstName" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profLastName" class="form-label small fw-bold">Soyad *</label>
+                                        <input type="text" id="profLastName" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profEmail" class="form-label small fw-bold">E-Posta</label>
+                                        <input type="email" id="profEmail" class="form-control" disabled>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profPhone" class="form-label small fw-bold">Telefon *</label>
+                                        <input type="tel" id="profPhone" class="form-control" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-soluna btn-sm">Bilgileri Güncelle</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Adreslerim -->
+                        <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h2 class="h5 fw-bold mb-0">Kayıtlı Adreslerim</h2>
+                                <button type="button" class="btn btn-soluna btn-sm" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+                                    <i class="bi bi-plus-lg"></i> Yeni Adres Ekle
+                                </button>
+                            </div>
+                            <div id="addressesListContainer" class="row g-3"></div>
+                        </div>
+
+                        <!-- Sahiplendirme Başvurularım -->
+                        <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h2 class="h5 fw-bold mb-0">Sahiplendirme Başvurularım</h2>
+                                <a href="sahiplendirme.html" class="small fw-semibold">İlanlara Git <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                            <div id="myAdoptionsList"></div>
+                        </div>
+
+                        <!-- Şifre Değiştirme -->
+                        <div class="bg-white p-4 rounded-3 border shadow-sm">
+                            <h2 class="h5 fw-bold mb-3">Şifre Değiştir</h2>
+                            <form id="passwordChangeForm">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label for="curPass" class="form-label small fw-bold">Mevcut Şifre *</label>
+                                        <input type="password" id="curPass" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="newPass" class="form-label small fw-bold">Yeni Şifre *</label>
+                                        <input type="password" id="newPass" class="form-control" placeholder="En az 6 karakter" required>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="newPassConfirm" class="form-label small fw-bold">Yeni Şifre Tekrar *</label>
+                                        <input type="password" id="newPassConfirm" class="form-control" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-soluna-outline btn-sm">Şifreyi Güncelle</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Adres Ekleme Modalı -->
+    <div class="modal fade" id="addAddressModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title h6 fw-bold mb-0">Yeni Adres Ekle</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <form id="addAddressForm">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label for="addrTitle" class="form-label small fw-bold">Adres Başlığı *</label>
+                            <input type="text" id="addrTitle" class="form-control form-control-sm" placeholder="Örn: Evim, İş Yerim" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addrCity" class="form-label small fw-bold">İl / İlçe *</label>
+                            <input type="text" id="addrCity" class="form-control form-control-sm" placeholder="Örn: Kocaeli / İzmit" required>
+                        </div>
+                        <div class="mb-0">
+                            <label for="addrFull" class="form-label small fw-bold">Açık Adres *</label>
+                            <textarea id="addrFull" rows="3" class="form-control form-control-sm" placeholder="Mahalle, sokak, bina ve daire no..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn btn-sm btn-soluna">Adresi Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+    <script src="js/siparis.js"></script>
+    <script src="js/randevu.js"></script>
+    <script src="js/sahiplendirme.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const customer = SolunaAuth.guardCustomerPage();
+            if (!customer) return;
+
+            const esc = SolunaDB.escapeHtml;
+
+            function refreshProfileView() {
+                const c = SolunaAuth.getCustomerSession();
+                document.getElementById("profileWelcomeHeading").textContent = `Hoş Geldiniz, ${c.firstName} ${c.lastName}`;
+                document.getElementById("sidebarCustomerName").textContent = `${c.firstName} ${c.lastName}`;
+                document.getElementById("sidebarCustomerEmail").textContent = c.email;
+
+                document.getElementById("profFirstName").value = c.firstName;
+                document.getElementById("profLastName").value = c.lastName;
+                document.getElementById("profEmail").value = c.email;
+                document.getElementById("profPhone").value = c.phone;
+
+                const myOrders = SolunaOrders.getCustomerOrders(c.id);
+                const myAppts = SolunaAppointments.getCustomerAppointments(c.id);
+                const myFavs = SolunaCart.getFavorites();
+                const myAdoptions = SolunaAdoption.getCustomerApplications(c.id);
+
+                document.getElementById("profOrderCount").textContent = myOrders.length;
+                document.getElementById("profApptCount").textContent = myAppts.length;
+                document.getElementById("profFavCount").textContent = myFavs.length;
+                document.getElementById("profAdoptCount").textContent = myAdoptions.length;
+
+                // Adresler
+                const addrContainer = document.getElementById("addressesListContainer");
+                const addrs = c.addresses || [];
+                if (addrs.length === 0) {
+                    addrContainer.innerHTML = `<div class="col-12"><div class="empty-state-box py-4"><i class="bi bi-geo-alt"></i><p class="small text-muted mb-0">Henüz kayıtlı teslimat adresiniz bulunmuyor.</p></div></div>`;
+                } else {
+                    addrContainer.innerHTML = addrs.map(a => `
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="small">${esc(a.title)}</strong>
+                                        ${a.isDefault ? `<span class="badge bg-success-subtle text-success">Varsayılan</span>` : ""}
+                                    </div>
+                                    <div class="small text-muted">${esc(a.city)}</div>
+                                    <div class="small text-secondary mt-1">${esc(a.fullAddress)}</div>
+                                </div>
+                                <div class="d-flex gap-2 mt-3 pt-2 border-top">
+                                    ${!a.isDefault ? `<button type="button" class="btn btn-sm btn-outline-success" onclick="setDefaultAddress('${esc(a.id)}')">Varsayılan Yap</button>` : ""}
+                                    <button type="button" class="btn btn-sm btn-outline-danger ms-auto" onclick="deleteAddress('${esc(a.id)}')"><i class="bi bi-trash"></i> Sil</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+
+                // Sahiplendirme başvuruları
+                const adoptWrap = document.getElementById("myAdoptionsList");
+                if (myAdoptions.length === 0) {
+                    adoptWrap.innerHTML = `<div class="empty-state-box py-4"><i class="bi bi-house-heart"></i><p class="small text-muted mb-0">Henüz sahiplendirme başvurunuz bulunmuyor.</p></div>`;
+                } else {
+                    adoptWrap.innerHTML = `
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle small mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Başvuru No</th>
+                                        <th>Dostumuz</th>
+                                        <th>Tarih</th>
+                                        <th>Şehir</th>
+                                        <th>Durum</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${myAdoptions.map(app => `
+                                        <tr>
+                                            <td><strong>#${esc(app.id)}</strong></td>
+                                            <td>${esc(app.animalName)} (${esc(app.animalSpecies)})</td>
+                                            <td>${SolunaDB.formatDateTr(app.createdAt)}</td>
+                                            <td>${esc(app.city)}</td>
+                                            <td><span class="badge ${SolunaAdoption.getStatusBadgeClass(app.status)}">${esc(app.status)}</span></td>
+                                        </tr>
+                                    `).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            }
+
+            document.getElementById("profileEditForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const customers = SolunaDB.getCustomers();
+                const idx = customers.findIndex(item => item.id === customer.id);
+                if (idx === -1) return;
+
+                customers[idx].firstName = document.getElementById("profFirstName").value.trim();
+                customers[idx].lastName = document.getElementById("profLastName").value.trim();
+                customers[idx].phone = document.getElementById("profPhone").value.trim();
+                SolunaDB.saveCustomers(customers);
+                SolunaUI.renderHeader();
+                refreshProfileView();
+                SolunaUI.showToast("Profil bilgileriniz güncellendi.");
+            });
+
+            document.getElementById("addAddressForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const customers = SolunaDB.getCustomers();
+                const idx = customers.findIndex(item => item.id === customer.id);
+                if (idx === -1) return;
+
+                if (!Array.isArray(customers[idx].addresses)) customers[idx].addresses = [];
+                customers[idx].addresses.push({
+                    id: SolunaDB.generateId("addr"),
+                    title: document.getElementById("addrTitle").value.trim(),
+                    city: document.getElementById("addrCity").value.trim(),
+                    fullAddress: document.getElementById("addrFull").value.trim(),
+                    isDefault: customers[idx].addresses.length === 0
+                });
+
+                SolunaDB.saveCustomers(customers);
+                bootstrap.Modal.getInstance(document.getElementById("addAddressModal")).hide();
+                this.reset();
+                refreshProfileView();
+                SolunaUI.showToast("Yeni adres kaydedildi.");
+            });
+
+            window.setDefaultAddress = function (addrId) {
+                const customers = SolunaDB.getCustomers();
+                const idx = customers.findIndex(item => item.id === customer.id);
+                if (idx === -1) return;
+                customers[idx].addresses = (customers[idx].addresses || []).map(a => ({ ...a, isDefault: a.id === addrId }));
+                SolunaDB.saveCustomers(customers);
+                refreshProfileView();
+            };
+
+            window.deleteAddress = function (addrId) {
+                SolunaUI.showConfirm("Bu adresi silmek istediğinizden emin misiniz?", () => {
+                    const customers = SolunaDB.getCustomers();
+                    const idx = customers.findIndex(item => item.id === customer.id);
+                    if (idx === -1) return;
+                    customers[idx].addresses = (customers[idx].addresses || []).filter(a => a.id !== addrId);
+                    SolunaDB.saveCustomers(customers);
+                    refreshProfileView();
+                    SolunaUI.showToast("Adres silindi.");
+                });
+            };
+
+            document.getElementById("passwordChangeForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const cur = document.getElementById("curPass").value;
+                const next = document.getElementById("newPass").value;
+                const conf = document.getElementById("newPassConfirm").value;
+
+                const customers = SolunaDB.getCustomers();
+                const idx = customers.findIndex(item => item.id === customer.id);
+                if (idx === -1) return;
+
+                if (customers[idx].password !== cur) {
+                    SolunaUI.showToast("Mevcut şifreniz hatalı.", "error");
+                    return;
+                }
+                if (next.length < 6) {
+                    SolunaUI.showToast("Yeni şifre en az 6 karakter olmalıdır.", "error");
+                    return;
+                }
+                if (next !== conf) {
+                    SolunaUI.showToast("Yeni şifreler eşleşmiyor.", "error");
+                    return;
+                }
+
+                customers[idx].password = next;
+                SolunaDB.saveCustomers(customers);
+                this.reset();
+                SolunaUI.showToast("Şifreniz başarıyla değiştirildi.");
+            });
+
+            refreshProfileView();
+        });
+    </script>
+</body>
+</html>

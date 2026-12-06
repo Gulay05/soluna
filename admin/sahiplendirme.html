@@ -1,0 +1,1091 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sahiplendirme Yönetimi | Soluna Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+
+            <ul class="nav nav-tabs mb-4" role="tablist">
+
+                <li class="nav-item">
+
+                    <button class="nav-link active fw-semibold"
+                            data-bs-toggle="tab"
+                            data-bs-target="#tabApps"
+                            type="button">
+
+                        <i class="bi bi-envelope-heart me-1"></i>
+                        Sahiplendirme Başvuruları
+
+                    </button>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <button class="nav-link fw-semibold"
+                            data-bs-toggle="tab"
+                            data-bs-target="#tabAnimals"
+                            type="button">
+
+                        <i class="bi bi-list-ul me-1"></i>
+                        Hayvan İlanları Yönetimi
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+            <div class="tab-content">
+
+                <!-- Sahiplendirme başvuruları -->
+
+                <div class="tab-pane fade show active" id="tabApps">
+
+                    <div class="admin-panel-card">
+
+                        <h2 class="h6 fw-bold mb-3">
+                            Gelen Sahiplendirme Başvuruları
+                        </h2>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle small mb-0">
+
+                                <thead class="table-light">
+
+                                    <tr>
+                                        <th>Başvuru No</th>
+                                        <th>Başvuran</th>
+                                        <th>Dostumuz</th>
+                                        <th>Şehir & Tecrübe</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="adminAdoptionAppsTbody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Hayvan ilanları -->
+
+                <div class="tab-pane fade" id="tabAnimals">
+
+                    <div class="admin-panel-card">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <h2 class="h6 fw-bold mb-0">
+                                Sahiplendirme İlanları
+                            </h2>
+
+                            <button type="button"
+                                    class="btn btn-soluna btn-sm"
+                                    id="openNewAnimalBtn">
+
+                                <i class="bi bi-plus-lg"></i>
+                                Yeni Hayvan İlanı Ekle
+
+                            </button>
+
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle small mb-0">
+
+                                <thead class="table-light">
+
+                                    <tr>
+                                        <th>Fotoğraf</th>
+                                        <th>İsim & Cins</th>
+                                        <th>Tür / Yaş / Cinsiyet</th>
+                                        <th>Aşı & Sağlık</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="adminAnimalsTbody"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <div id="adminFooterMount"></div>
+
+    </div>
+
+    <!-- Hayvan ekleme ve düzenleme penceresi -->
+
+    <div class="modal fade"
+         id="animalModal"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header bg-light">
+
+                    <h5 class="modal-title h6 fw-bold mb-0"
+                        id="animalModalTitle">
+
+                        Yeni Hayvan İlanı
+
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Kapat">
+                    </button>
+
+                </div>
+
+                <form id="animalForm">
+
+                    <input type="hidden" id="animalId">
+
+                    <div class="modal-body p-4">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+
+                                <label for="animalName" class="form-label small fw-bold">
+                                    İsim *
+                                </label>
+
+                                <input type="text"
+                                       id="animalName"
+                                       class="form-control form-control-sm"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="animalSpecies" class="form-label small fw-bold">
+                                    Tür *
+                                </label>
+
+                                <select id="animalSpecies"
+                                        class="form-select form-select-sm"
+                                        required>
+
+                                    <option value="Kedi">Kedi</option>
+                                    <option value="Köpek">Köpek</option>
+                                    <option value="Kuş">Kuş</option>
+                                    <option value="Diğer">Diğer</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="animalBreed" class="form-label small fw-bold">
+                                    Cins *
+                                </label>
+
+                                <input type="text"
+                                       id="animalBreed"
+                                       class="form-control form-control-sm"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="animalAge" class="form-label small fw-bold">
+                                    Yaş *
+                                </label>
+
+                                <input type="text"
+                                       id="animalAge"
+                                       class="form-control form-control-sm"
+                                       placeholder="Örn: 4 Aylık"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="animalGender" class="form-label small fw-bold">
+                                    Cinsiyet *
+                                </label>
+
+                                <select id="animalGender"
+                                        class="form-select form-select-sm"
+                                        required>
+
+                                    <option value="Dişi">Dişi</option>
+                                    <option value="Erkek">Erkek</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="animalStatus" class="form-label small fw-bold">
+                                    Sahiplendirme Durumu *
+                                </label>
+
+                                <select id="animalStatus"
+                                        class="form-select form-select-sm"
+                                        required>
+
+                                    <option value="Yuva Arıyor">
+                                        Yuva Arıyor
+                                    </option>
+
+                                    <option value="Başvuru İnceleniyor">
+                                        Başvuru İnceleniyor
+                                    </option>
+
+                                    <option value="Sahiplendirildi">
+                                        Sahiplendirildi
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="animalHealth" class="form-label small fw-bold">
+                                    Sağlık Durumu *
+                                </label>
+
+                                <input type="text"
+                                       id="animalHealth"
+                                       class="form-control form-control-sm"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="animalVaccine" class="form-label small fw-bold">
+                                    Aşı Durumu *
+                                </label>
+
+                                <input type="text"
+                                       id="animalVaccine"
+                                       class="form-control form-control-sm"
+                                       required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="animalTraits" class="form-label small fw-bold">
+                                    Karakter Özellikleri (Virgülle ayırın)
+                                </label>
+
+                                <input type="text"
+                                       id="animalTraits"
+                                       class="form-control form-control-sm"
+                                       placeholder="Oyuncu, Uysal, Çipli">
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label for="animalImage" class="form-label small fw-bold">
+                                    Fotoğraf Adresi *
+                                </label>
+
+                                <input type="text"
+                                       id="animalImage"
+                                       class="form-control form-control-sm"
+                                       required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label for="animalDesc" class="form-label small fw-bold">
+                                    Detaylı Açıklama *
+                                </label>
+
+                                <textarea id="animalDesc"
+                                          rows="3"
+                                          class="form-control form-control-sm"
+                                          required></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer bg-light">
+
+                        <button type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                data-bs-dismiss="modal">
+
+                            İptal
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-sm btn-soluna">
+
+                            Kaydet
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/sahiplendirme.js"></script>
+    <script src="../js/admin.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            if (!SolunaAdminUI.initAdminShell("Sahiplendirme Yönetimi")) {
+                return;
+            }
+
+            const esc = SolunaDB.escapeHtml;
+
+            const modalEl = document.getElementById("animalModal");
+
+            const appsTbody = document.getElementById(
+                "adminAdoptionAppsTbody"
+            );
+
+            const animalsTbody = document.getElementById(
+                "adminAnimalsTbody"
+            );
+
+            function field(id) {
+                return document.getElementById(id);
+            }
+
+            function notify(message, type) {
+                SolunaAdminUI.showToast(message, type);
+            }
+
+            // Başvuruları listeleme
+
+            function renderApplications() {
+
+                const list = SolunaDB.getAdoptions();
+
+                if (list.length === 0) {
+
+                    appsTbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                Sahiplendirme başvurusu yok.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                appsTbody.innerHTML = list.map(app => {
+
+                    const completed = app.status === "Sahiplendirildi";
+
+                    return `
+
+                        <tr>
+
+                            <td>
+                                <strong>#${esc(app.id)}</strong>
+                            </td>
+
+                            <td>
+
+                                <strong>${esc(app.applicantName)}</strong>
+
+                                <div class="text-muted" style="font-size: 11.5px;">
+                                    ${esc(app.phone)}
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <strong>${esc(app.animalName)}</strong>
+                                (${esc(app.animalSpecies)})
+
+                            </td>
+
+                            <td>
+
+                                <div>${esc(app.city)}</div>
+
+                                <div class="text-muted" style="font-size: 11.5px;">
+                                    ${esc(app.experience)}
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge ${SolunaAdoption.getStatusBadgeClass(app.status)}">
+                                    ${esc(app.status)}
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex flex-wrap gap-1">
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-success"
+                                            data-id="${esc(app.id)}"
+                                            data-status="Onaylandı"
+                                            ${completed ? "disabled" : ""}>
+
+                                        Onayla
+
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-primary"
+                                            data-id="${esc(app.id)}"
+                                            data-status="Sahiplendirildi"
+                                            ${app.status !== "Onaylandı" ? "disabled" : ""}>
+
+                                        Sahiplendirildi
+
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            data-id="${esc(app.id)}"
+                                            data-status="Reddedildi"
+                                            ${completed ? "disabled" : ""}>
+
+                                        Reddet
+
+                                    </button>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }).join("");
+            }
+
+            // Hayvan ilanlarını listeleme
+
+            function renderAnimals() {
+
+                const list = SolunaDB.getAnimals();
+
+                if (list.length === 0) {
+
+                    animalsTbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                Henüz hayvan ilanı bulunmuyor.
+                            </td>
+                        </tr>
+                    `;
+
+                    return;
+                }
+
+                animalsTbody.innerHTML = list.map(pet => `
+
+                    <tr>
+
+                        <td>
+
+                            <img src="${esc(SolunaDB.resolveAsset(pet.image))}"
+                                 alt="${esc(pet.name)}"
+                                 class="admin-thumb">
+
+                        </td>
+
+                        <td>
+
+                            <strong>${esc(pet.name)}</strong>
+
+                            <div class="text-muted" style="font-size: 11.5px;">
+                                ${esc(pet.breed)}
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            ${esc(pet.species)} ·
+                            ${esc(pet.age)} ·
+                            ${esc(pet.gender)}
+
+                        </td>
+
+                        <td>
+
+                            <div style="font-size: 11.5px;">
+                                ${esc(pet.vaccineStatus)}
+                            </div>
+
+                            <div class="text-muted" style="font-size: 11.5px;">
+                                ${esc(pet.healthStatus)}
+                            </div>
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge ${SolunaAdoption.getStatusBadgeClass(pet.status)}">
+                                ${esc(pet.status)}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <div class="d-flex gap-1">
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary"
+                                        data-action="edit"
+                                        data-id="${esc(pet.id)}">
+
+                                    <i class="bi bi-pencil"></i>
+
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        data-action="delete"
+                                        data-id="${esc(pet.id)}">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </button>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                `).join("");
+            }
+
+            // Başvuru durumunu güncelleme
+
+            function updateAppStatus(appId, status) {
+
+                const allowed = [
+                    "Onaylandı",
+                    "Sahiplendirildi",
+                    "Reddedildi"
+                ];
+
+                if (!allowed.includes(status)) return;
+
+                const apps = SolunaDB.getAdoptions();
+                const animals = SolunaDB.getAnimals();
+
+                const target = apps.find(a => a.id === appId);
+
+                if (!target) return;
+
+                const pet = animals.find(
+                    p => p.id === target.animalId
+                );
+
+                if (!pet) {
+
+                    notify("Hayvan ilanı bulunamadı.", "error");
+
+                    return;
+                }
+
+                if (target.status === status) return;
+
+                if (target.status === "Sahiplendirildi") {
+
+                    notify(
+                        "Tamamlanan sahiplendirme değiştirilemez.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (
+                    status === "Sahiplendirildi" &&
+                    target.status !== "Onaylandı"
+                ) {
+
+                    notify(
+                        "Önce başvuruyu onaylamalısınız.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (["Onaylandı", "Sahiplendirildi"].includes(status)) {
+
+                    const conflict = apps.some(a =>
+
+                        a.id !== appId &&
+                        a.animalId === target.animalId &&
+                        ["Onaylandı", "Sahiplendirildi"].includes(a.status)
+
+                    );
+
+                    if (conflict || pet.status === "Sahiplendirildi") {
+
+                        notify(
+                            "Bu hayvan için başka bir başvuru onaylanmış veya sahiplendirme tamamlanmış.",
+                            "error"
+                        );
+
+                        return;
+                    }
+                }
+
+                if (status === "Sahiplendirildi") {
+
+                    const confirmed = window.confirm(
+                        "Sahiplendirme tamamlanacak ve diğer başvurular reddedilecektir. Emin misiniz?"
+                    );
+
+                    if (!confirmed) return;
+                }
+
+                const originalApps = JSON.parse(
+                    JSON.stringify(apps)
+                );
+
+                target.status = status;
+                target.updatedAt = new Date().toISOString();
+
+                if (status === "Sahiplendirildi") {
+
+                    apps.forEach(a => {
+
+                        if (
+                            a.id !== appId &&
+                            a.animalId === target.animalId
+                        ) {
+
+                            a.status = "Reddedildi";
+                            a.updatedAt = new Date().toISOString();
+                        }
+                    });
+
+                    pet.status = "Sahiplendirildi";
+
+                } else if (status === "Onaylandı") {
+
+                    pet.status = "Başvuru İnceleniyor";
+
+                } else if (pet.status !== "Sahiplendirildi") {
+
+                    const hasActiveApplication = apps.some(a =>
+
+                        a.animalId === pet.id &&
+                        ["Onay bekliyor", "Onaylandı"].includes(a.status)
+
+                    );
+
+                    pet.status = hasActiveApplication
+                        ? "Başvuru İnceleniyor"
+                        : "Yuva Arıyor";
+                }
+
+                if (SolunaDB.saveAdoptions(apps) === false) {
+
+                    notify("Başvuru kaydedilemedi.", "error");
+
+                    return;
+                }
+
+                if (SolunaDB.saveAnimals(animals) === false) {
+
+                    const restored = SolunaDB.saveAdoptions(originalApps);
+
+                    notify(
+                        restored === false
+                            ? "Kayıtlar geri yüklenemedi. Verileri kontrol ediniz."
+                            : "Hayvan durumu kaydedilemedi. İşlem geri alındı.",
+                        "error"
+                    );
+
+                    renderApplications();
+                    renderAnimals();
+
+                    return;
+                }
+
+                renderApplications();
+                renderAnimals();
+
+                notify(`Başvuru durumu "${status}" olarak güncellendi.`);
+            }
+
+            // Yeni hayvan ilanı açma
+
+            field("openNewAnimalBtn").addEventListener("click", function () {
+
+                field("animalModalTitle").textContent =
+                    "Yeni Hayvan İlanı";
+
+                field("animalForm").reset();
+
+                field("animalId").value = "";
+
+                field("animalStatus").disabled = false;
+
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            });
+
+            // Hayvan ilanını düzenleme
+
+            function editAnimal(id) {
+
+                const p = SolunaDB.getAnimals().find(
+                    i => i.id === id
+                );
+
+                if (!p) return;
+
+                field("animalModalTitle").textContent =
+                    "Hayvan İlanını Düzenle";
+
+                field("animalId").value = p.id;
+                field("animalName").value = p.name;
+                field("animalSpecies").value = p.species;
+                field("animalBreed").value = p.breed;
+                field("animalAge").value = p.age;
+                field("animalGender").value = p.gender;
+                field("animalStatus").value = p.status;
+                field("animalHealth").value = p.healthStatus;
+                field("animalVaccine").value = p.vaccineStatus;
+                field("animalTraits").value = (p.traits || []).join(", ");
+                field("animalImage").value = p.image;
+                field("animalDesc").value = p.description;
+
+                field("animalStatus").disabled =
+
+                    p.status === "Sahiplendirildi" ||
+
+                    SolunaDB.getAdoptions().some(a =>
+
+                        a.animalId === id &&
+                        ["Onaylandı", "Sahiplendirildi"].includes(a.status)
+
+                    );
+
+                bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+
+            // Hayvan ilanını silme
+
+            function deleteAnimal(id) {
+
+                const hasApplications = () =>
+
+                    SolunaDB.getAdoptions().some(
+                        a => a.animalId === id
+                    );
+
+                if (hasApplications()) {
+
+                    notify(
+                        "Başvuru kaydı bulunan hayvan ilanı silinemez.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                SolunaAdminUI.confirmDelete(
+
+                    "Bu sahiplendirme ilanını silmek istiyor musunuz?",
+
+                    function () {
+
+                        if (hasApplications()) {
+
+                            notify(
+                                "Başvuru kaydı bulunan ilan silinemez.",
+                                "error"
+                            );
+
+                            return;
+                        }
+
+                        const list = SolunaDB.getAnimals().filter(
+                            i => i.id !== id
+                        );
+
+                        if (SolunaDB.saveAnimals(list) === false) {
+
+                            notify("İlan silinemedi.", "error");
+
+                            return;
+                        }
+
+                        renderAnimals();
+
+                        notify("İlan silindi.");
+                    }
+                );
+            }
+
+            // Hayvan ilanını kaydetme
+
+            field("animalForm").addEventListener("submit", function (e) {
+
+                e.preventDefault();
+
+                const id = field("animalId").value;
+
+                const traits = field("animalTraits").value
+                    .split(",")
+                    .map(s => s.trim())
+                    .filter(Boolean);
+
+                const list = SolunaDB.getAnimals();
+
+                const existing = list.find(p => p.id === id);
+
+                if (id && !existing) {
+
+                    notify("Hayvan ilanı bulunamadı.", "error");
+
+                    return;
+                }
+
+                const payload = {
+
+                    ...existing,
+
+                    id: id || SolunaDB.generateId("pet"),
+
+                    name: field("animalName").value.trim(),
+
+                    species: field("animalSpecies").value,
+
+                    breed: field("animalBreed").value.trim(),
+
+                    age: field("animalAge").value.trim(),
+
+                    gender: field("animalGender").value,
+
+                    status: field("animalStatus").value,
+
+                    healthStatus: field("animalHealth").value.trim(),
+
+                    vaccineStatus: field("animalVaccine").value.trim(),
+
+                    traits,
+
+                    image: field("animalImage").value.trim(),
+
+                    description: field("animalDesc").value.trim()
+
+                };
+
+                if (
+                    !payload.name ||
+                    !payload.breed ||
+                    !payload.age ||
+                    !payload.healthStatus ||
+                    !payload.vaccineStatus ||
+                    !payload.image ||
+                    !payload.description
+                ) {
+
+                    notify(
+                        "Lütfen tüm zorunlu alanları doldurunuz.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                const activeApplication = SolunaDB.getAdoptions().some(a =>
+
+                    a.animalId === id &&
+                    ["Onaylandı", "Sahiplendirildi"].includes(a.status)
+
+                );
+
+                if (
+                    existing &&
+                    (
+                        existing.status === "Sahiplendirildi" ||
+                        activeApplication
+                    ) &&
+                    payload.status !== existing.status
+                ) {
+
+                    notify(
+                        "Hayvan durumunu başvuru yönetiminden güncelleyiniz.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (
+                    existing &&
+                    payload.status === "Sahiplendirildi" &&
+                    existing.status !== "Sahiplendirildi" &&
+                    SolunaDB.getAdoptions().some(a =>
+                        a.animalId === id &&
+                        a.status === "Onay bekliyor"
+                    )
+                ) {
+
+                    notify(
+                        "Önce mevcut başvuruları sonuçlandırınız.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (id) {
+
+                    const idx = list.findIndex(i => i.id === id);
+
+                    list[idx] = payload;
+
+                } else {
+
+                    list.unshift(payload);
+                }
+
+                if (SolunaDB.saveAnimals(list) === false) {
+
+                    notify("Hayvan ilanı kaydedilemedi.", "error");
+
+                    return;
+                }
+
+                bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+
+                renderAnimals();
+
+                notify(
+                    id
+                        ? "Hayvan ilanı güncellendi."
+                        : "Yeni hayvan ilanı eklendi."
+                );
+            });
+
+            // Başvuru butonları
+
+            appsTbody.addEventListener("click", function (e) {
+
+                const button = e.target.closest(
+                    "button[data-status]"
+                );
+
+                if (!button || button.disabled) return;
+
+                updateAppStatus(
+                    button.dataset.id,
+                    button.dataset.status
+                );
+            });
+
+            // Hayvan ilanı butonları
+
+            animalsTbody.addEventListener("click", function (e) {
+
+                const button = e.target.closest(
+                    "button[data-action]"
+                );
+
+                if (!button) return;
+
+                if (button.dataset.action === "edit") {
+
+                    editAnimal(button.dataset.id);
+                }
+
+                if (button.dataset.action === "delete") {
+
+                    deleteAnimal(button.dataset.id);
+                }
+            });
+
+            renderApplications();
+            renderAnimals();
+
+        });
+
+    </script>
+
+</body>
+</html>

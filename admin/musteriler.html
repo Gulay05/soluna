@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müşteri Yönetimi | Soluna Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+            <div class="admin-panel-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <input type="text" id="custSearchInput" class="form-control form-control-sm" style="max-width: 300px;" placeholder="Ad, soyad, e-posta veya telefon ara...">
+                    <span class="small text-muted"><i class="bi bi-shield-check me-1"></i>Güvenlik gereği müşteri şifreleri gizlenir.</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>E-Posta</th>
+                                <th>Telefon</th>
+                                <th>Sipariş</th>
+                                <th>Randevu</th>
+                                <th>Kayıt Tarihi</th>
+                                <th>Detay</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCustomersTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="adminFooterMount"></div>
+    </div>
+
+    <div class="modal fade" id="customerDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title h6 fw-bold mb-0" id="custDetailTitle">Müşteri Bilgileri</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <div class="modal-body p-4 small" id="custDetailBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!SolunaAdminUI.initAdminShell("Müşteri Yönetimi")) return;
+            const esc = SolunaDB.escapeHtml;
+            const searchEl = document.getElementById("custSearchInput");
+            const tbody = document.getElementById("adminCustomersTbody");
+
+            function render() {
+                const q = (searchEl.value || "").trim().toLowerCase();
+                const orders = SolunaDB.getOrders();
+                const appts = SolunaDB.getAppointments();
+                let list = SolunaDB.getCustomers();
+
+                if (q) {
+                    list = list.filter(c =>
+                        `${c.firstName} ${c.lastName}`.toLowerCase().includes(q) ||
+                        c.email.toLowerCase().includes(q) ||
+                        c.phone.toLowerCase().includes(q)
+                    );
+                }
+
+                if (list.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Müşteri bulunamadı.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = list.map(c => {
+                    const orderCnt = orders.filter(o => o.customerId === c.id).length;
+                    const apptCnt = appts.filter(a => a.customerId === c.id).length;
+                    return `
+                        <tr>
+                            <td><strong>${esc(c.firstName)} ${esc(c.lastName)}</strong></td>
+                            <td>${esc(c.email)}</td>
+                            <td>${esc(c.phone)}</td>
+                            <td><span class="badge bg-primary-subtle text-primary">${orderCnt} Sipariş</span></td>
+                            <td><span class="badge bg-success-subtle text-success">${apptCnt} Randevu</span></td>
+                            <td>${SolunaDB.formatDateTr(c.createdAt)}</td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-outline-primary" onclick="viewCustomer('${esc(c.id)}')">
+                                    <i class="bi bi-eye"></i> İncele
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            window.viewCustomer = function (id) {
+                const c = SolunaDB.getCustomers().find(i => i.id === id);
+                if (!c) return;
+                const cOrders = SolunaDB.getOrders().filter(o => o.customerId === id);
+                const cAppts = SolunaDB.getAppointments().filter(a => a.customerId === id);
+
+                document.getElementById("custDetailTitle").textContent = `${c.firstName} ${c.lastName}`;
+                document.getElementById("custDetailBody").innerHTML = `
+                    <div class="p-3 bg-light rounded border mb-3">
+                        <div><strong>Ad Soyad:</strong> ${esc(c.firstName)} ${esc(c.lastName)}</div>
+                        <div><strong>E-Posta:</strong> ${esc(c.email)}</div>
+                        <div><strong>Telefon:</strong> ${esc(c.phone)}</div>
+                        <div><strong>Kayıtlı Adres Sayısı:</strong> ${(c.addresses || []).length}</div>
+                    </div>
+
+                    <h6 class="fw-bold">Müşterinin Siparişleri (${cOrders.length})</h6>
+                    ${cOrders.length === 0 ? `<p class="text-muted">Sipariş kaydı yok.</p>` : `
+                        <ul class="list-group mb-3">
+                            ${cOrders.map(o => `<li class="list-group-item d-flex justify-content-between"><span>#${esc(o.id)} (${SolunaDB.formatDateTr(o.createdAt)})</span><span><strong>${SolunaDB.formatPrice(o.total)}</strong> · ${esc(o.status)}</span></li>`).join("")}
+                        </ul>
+                    `}
+
+                    <h6 class="fw-bold">Müşterinin Randevuları (${cAppts.length})</h6>
+                    ${cAppts.length === 0 ? `<p class="text-muted mb-0">Randevu kaydı yok.</p>` : `
+                        <ul class="list-group">
+                            ${cAppts.map(a => `<li class="list-group-item d-flex justify-content-between"><span>${esc(a.petName)} - ${esc(a.serviceName)}</span><span>${esc(a.date)} ${esc(a.time)} · <strong>${esc(a.status)}</strong></span></li>`).join("")}
+                        </ul>
+                    `}
+                `;
+                bootstrap.Modal.getOrCreateInstance(document.getElementById("customerDetailModal")).show();
+            };
+
+            searchEl.addEventListener("input", render);
+            render();
+        });
+    </script>
+</body>
+</html>

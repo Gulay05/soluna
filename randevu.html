@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veteriner ve Bakım Randevusu Al | Soluna</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="sticky-top" id="solunaHeaderMount"></header>
+
+    <main>
+        <section class="page-title-band">
+            <div class="container">
+                <nav aria-label="breadcrumb" class="soluna-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item"><a href="birimler.html">Birimlerimiz</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Randevu Al</li>
+                    </ol>
+                </nav>
+                <span class="section-pretitle">Klinik & Bakım Randevusu</span>
+                <h1>Randevu Oluştur</h1>
+                <p>Veteriner hekim muayenesi, aşı takvimi, pet kuaför ve bakım hizmetleri için kolayca randevu alın.</p>
+            </div>
+        </section>
+
+        <section class="pb-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="bg-white p-4 p-md-5 rounded-3 border shadow-sm" id="appointmentFormWrapper"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="solunaFooterMount"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/sepet.js"></script>
+    <script src="js/randevu.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const esc = SolunaDB.escapeHtml;
+            const wrapper = document.getElementById("appointmentFormWrapper");
+
+            if (!SolunaAuth.isCustomerLoggedIn()) {
+                wrapper.innerHTML = `
+                    <div class="empty-state-box border-0 py-3">
+                        <i class="bi bi-calendar2-check"></i>
+                        <h2 class="h4 fw-bold mb-2">Randevu Almak İçin Giriş Yapmalısınız</h2>
+                        <p class="text-muted small mb-4">Randevularınızı adınıza kaydedebilmemiz ve takip edebilmeniz için müşteri hesabınızla oturum açınız.</p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <a href="login.html?redirect=randevu.html" class="btn btn-soluna">Giriş Yap</a>
+                            <a href="register.html?redirect=randevu.html" class="btn btn-soluna-outline">Kayıt Ol</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const customer = SolunaAuth.getCustomerSession();
+            const units = SolunaDB.getUnits().filter(u => u.active !== false && u.bookable !== false);
+            const params = new URLSearchParams(window.location.search);
+            const preService = params.get("service") || "";
+
+            const todayStr = new Date().toISOString().split("T")[0];
+
+            wrapper.innerHTML = `
+                <h2 class="h4 fw-bold mb-1">Randevu Talep Formu</h2>
+                <p class="small text-muted mb-4">Geçmiş tarihlere randevu alınamaz ve aynı personel için çakışan saatler otomatik olarak engellenir.</p>
+
+                <div id="apptErrorAlert" class="alert alert-danger small d-none"></div>
+
+                <form id="newAppointmentPageForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="apptCustomerName" class="form-label small fw-bold">Müşteri Adı ve Soyadı *</label>
+                            <input type="text" id="apptCustomerName" class="form-control" value="${esc(customer.firstName + " " + customer.lastName)}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="apptPhone" class="form-label small fw-bold">Telefon Numarası *</label>
+                            <input type="tel" id="apptPhone" class="form-control" value="${esc(customer.phone)}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="apptPetName" class="form-label small fw-bold">Evcil Hayvanın Adı *</label>
+                            <input type="text" id="apptPetName" class="form-control" placeholder="Örn: Pamuk" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="apptPetSpecies" class="form-label small fw-bold">Hayvan Türü *</label>
+                            <select id="apptPetSpecies" class="form-select" required>
+                                <option value="Kedi">Kedi</option>
+                                <option value="Köpek">Köpek</option>
+                                <option value="Kuş">Kuş</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="apptPetAge" class="form-label small fw-bold">Hayvanın Yaşı *</label>
+                            <input type="text" id="apptPetAge" class="form-control" placeholder="Örn: 2 Yaşında / 6 Aylık" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="apptService" class="form-label small fw-bold">Hizmet Seçimi *</label>
+                            <select id="apptService" class="form-select" required>
+                                ${units.map(u => `<option value="${esc(u.name)}" ${preService === u.name ? "selected" : ""}>${esc(u.name)}</option>`).join("")}
+                                <option value="Genel Sağlık Muayenesi">Genel Sağlık Muayenesi</option>
+                                <option value="Yıllık Karma & Kuduz Aşısı">Yıllık Karma & Kuduz Aşısı</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="apptStaff" class="form-label small fw-bold">Veteriner / İlgili Personel *</label>
+                            <select id="apptStaff" class="form-select" required></select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="apptDate" class="form-label small fw-bold">Tarih *</label>
+                            <input type="date" id="apptDate" class="form-control" min="${todayStr}" value="${todayStr}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="apptTime" class="form-label small fw-bold">Saat *</label>
+                            <select id="apptTime" class="form-select" required>
+                                <option value="09:30">09:30</option>
+                                <option value="10:30">10:30</option>
+                                <option value="11:30">11:30</option>
+                                <option value="13:30">13:30</option>
+                                <option value="14:30">14:30</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:30">17:30</option>
+                                <option value="19:00">19:00</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="apptNotes" class="form-label small fw-bold">Açıklama / Şikâyet</label>
+                            <textarea id="apptNotes" rows="3" class="form-control" placeholder="Dostunuzun durumu veya özel notlarınız..."></textarea>
+                        </div>
+
+                        <div class="col-12 pt-2">
+                            <button type="submit" class="btn btn-soluna w-100 py-2">
+                                <i class="bi bi-calendar-check"></i> Randevu Talebi Oluştur
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            `;
+
+            function fillStaffOptions() {
+                const serviceName = document.getElementById("apptService").value;
+                const staffSelect = document.getElementById("apptStaff");
+                const people = SolunaAppointments.getStaffForService(serviceName);
+                const current = staffSelect.value;
+                staffSelect.innerHTML = people.map(function (person) {
+                    return `<option value="${esc(person.name)}">${esc(person.name)} · ${esc(person.title || person.duty || "")}</option>`;
+                }).join("");
+                if (current) staffSelect.value = current;
+            }
+
+            document.getElementById("apptService").addEventListener("change", fillStaffOptions);
+            fillStaffOptions();
+
+            document.getElementById("newAppointmentPageForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const errorBox = document.getElementById("apptErrorAlert");
+                const res = SolunaAppointments.createAppointment({
+                    customerName: document.getElementById("apptCustomerName").value,
+                    phone: document.getElementById("apptPhone").value,
+                    petName: document.getElementById("apptPetName").value,
+                    petSpecies: document.getElementById("apptPetSpecies").value,
+                    petAge: document.getElementById("apptPetAge").value,
+                    serviceName: document.getElementById("apptService").value,
+                    staffName: document.getElementById("apptStaff").value,
+                    date: document.getElementById("apptDate").value,
+                    time: document.getElementById("apptTime").value,
+                    notes: document.getElementById("apptNotes").value
+                });
+
+                if (!res.ok) {
+                    errorBox.textContent = res.message;
+                    errorBox.classList.remove("d-none");
+                    return;
+                }
+
+                errorBox.classList.add("d-none");
+                SolunaUI.showToast(`Randevunuz (#${res.appointment.id}) oluşturuldu! Onay durumu Randevularım sayfasında takip edilebilir.`);
+                setTimeout(() => {
+                    window.location.href = "randevularim.html";
+                }, 900);
+            });
+        });
+    </script>
+</body>
+</html>

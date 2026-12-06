@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Ayarları | Soluna Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+    <div id="adminSidebarMount"></div>
+
+    <div class="admin-main">
+        <div id="adminTopbarMount"></div>
+
+        <main class="admin-content-area">
+            <div class="admin-panel-card">
+                <h2 class="h6 fw-bold mb-1">Genel Site ve Firma Ayarları</h2>
+                <p class="small text-muted mb-4">Buradaki bilgiler müşteri sayfalarındaki header, footer ve iletişim sayfasına yansır.</p>
+
+                <form id="siteSettingsForm">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="setCompanyName" class="form-label small fw-bold">Firma Adı *</label>
+                            <input type="text" id="setCompanyName" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="setTagline" class="form-label small fw-bold">Kısa Slogan / Alt Başlık</label>
+                            <input type="text" id="setTagline" class="form-control form-control-sm">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="setAddress" class="form-label small fw-bold">Açık Adres *</label>
+                            <input type="text" id="setAddress" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="setHours" class="form-label small fw-bold">Çalışma Saatleri *</label>
+                            <input type="text" id="setHours" class="form-control form-control-sm" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="setPhone" class="form-label small fw-bold">Telefon Numarası *</label>
+                            <input type="text" id="setPhone" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="setEmergencyPhone" class="form-label small fw-bold">Acil Telefon</label>
+                            <input type="text" id="setEmergencyPhone" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="setEmail" class="form-label small fw-bold">E-Posta Adresi *</label>
+                            <input type="email" id="setEmail" class="form-control form-control-sm" required>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label for="setInstagram" class="form-label small fw-bold">Instagram URL</label>
+                            <input type="url" id="setInstagram" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="setFacebook" class="form-label small fw-bold">Facebook URL</label>
+                            <input type="url" id="setFacebook" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="setTwitter" class="form-label small fw-bold">X (Twitter) URL</label>
+                            <input type="url" id="setTwitter" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="setYoutube" class="form-label small fw-bold">YouTube URL</label>
+                            <input type="url" id="setYoutube" class="form-control form-control-sm">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="setMaps" class="form-label small fw-bold">Google Maps Embed URL</label>
+                            <input type="url" id="setMaps" class="form-control form-control-sm">
+                        </div>
+
+                        <div class="col-md-4 pt-2 border-top">
+                            <label for="setDesignerName" class="form-label small fw-bold">Site Tasarımcısı</label>
+                            <input type="text" id="setDesignerName" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-4 pt-2 border-top">
+                            <label for="setDesignerUni" class="form-label small fw-bold">Üniversite</label>
+                            <input type="text" id="setDesignerUni" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-4 pt-2 border-top">
+                            <label for="setDesignerDept" class="form-label small fw-bold">Bölüm</label>
+                            <input type="text" id="setDesignerDept" class="form-control form-control-sm" required>
+                        </div>
+
+                        <div class="col-12 pt-2">
+                            <button type="submit" class="btn btn-soluna btn-sm">
+                                <i class="bi bi-check2-circle"></i> Site Ayarlarını Kaydet
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <div id="adminFooterMount"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!SolunaAdminUI.initAdminShell("Site Ayarları")) return;
+            const s = SolunaDB.getSettings();
+
+            document.getElementById("setCompanyName").value = s.companyName || "";
+            document.getElementById("setTagline").value = s.tagline || "";
+            document.getElementById("setAddress").value = s.address || "";
+            document.getElementById("setHours").value = s.hours || "";
+            document.getElementById("setPhone").value = s.phone || "";
+            document.getElementById("setEmergencyPhone").value = s.emergencyPhone || "";
+            document.getElementById("setEmail").value = s.email || "";
+            document.getElementById("setInstagram").value = s.instagram || "";
+            document.getElementById("setFacebook").value = s.facebook || "";
+            document.getElementById("setTwitter").value = s.twitter || "";
+            document.getElementById("setYoutube").value = s.youtube || "";
+            document.getElementById("setMaps").value = s.mapsEmbedUrl || "";
+            document.getElementById("setDesignerName").value = s.designerName || "";
+            document.getElementById("setDesignerUni").value = s.designerUniversity || "";
+            document.getElementById("setDesignerDept").value = s.designerDepartment || "";
+
+            document.getElementById("siteSettingsForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                SolunaDB.saveSettings({
+                    companyName: document.getElementById("setCompanyName").value.trim(),
+                    tagline: document.getElementById("setTagline").value.trim(),
+                    address: document.getElementById("setAddress").value.trim(),
+                    isDemoAddress: true,
+                    hours: document.getElementById("setHours").value.trim(),
+                    phone: document.getElementById("setPhone").value.trim(),
+                    emergencyPhone: document.getElementById("setEmergencyPhone").value.trim(),
+                    email: document.getElementById("setEmail").value.trim(),
+                    instagram: document.getElementById("setInstagram").value.trim(),
+                    facebook: document.getElementById("setFacebook").value.trim(),
+                    twitter: document.getElementById("setTwitter").value.trim(),
+                    youtube: document.getElementById("setYoutube").value.trim(),
+                    mapsEmbedUrl: document.getElementById("setMaps").value.trim(),
+                    designerName: document.getElementById("setDesignerName").value.trim(),
+                    designerUniversity: document.getElementById("setDesignerUni").value.trim(),
+                    designerDepartment: document.getElementById("setDesignerDept").value.trim()
+                });
+                SolunaAdminUI.showToast("Site ayarları güncellendi!");
+            });
+        });
+    </script>
+</body>
+</html>
